@@ -1,0 +1,56 @@
+name: Six-hour unattended issue investigation
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_hours:
+        description: "Run duration (maximum 6 hours)"
+        required: true
+        default: "6"
+        type: choice
+        options: ["6", "1", "0.1"]
+      interval_minutes:
+        description: "Polling interval in minutes"
+        required: true
+        default: "5"
+        type: choice
+        options: ["5", "10", "15"]
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  unattended:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run unattended issue detective
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+          UNATTENDED_HOURS: ${{ inputs.duration_hours }}
+          UNATTENDED_INTERVAL_MINUTES: ${{ inputs.interval_minutes }}
+        run: npm run unattended
+      - name: Upload execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mystery-club-unattended-evidence
+          path: |
+            .omega/logs/
+            .omega/checkpoints/
+            .omega/unattended-state.json
+            reports/
+          if-no-files-found: warn
+          retention-days: 14

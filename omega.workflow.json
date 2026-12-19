@@ -1,0 +1,160 @@
+{
+  "id": "mystery-club-workflow",
+  "name": "Mystery Club - GitHub Issue Detective Workflow",
+  "description": "Multi-agent workflow for investigating GitHub issues with Issue Investigator, Duplicate Detective, Triage Agent, Quality Reviewer, and Report Agent.",
+  "entryNodeIds": [
+    "input"
+  ],
+  "outputNodeId": "final",
+  "nodes": [
+    {
+      "id": "input",
+      "kind": "input",
+      "label": "User Input",
+      "description": "Initial GitHub issue investigation request or issue payload."
+    },
+    {
+      "id": "investigator",
+      "kind": "agent",
+      "label": "Issue Investigator",
+      "description": "Extracts problem description, context, and reproduction steps from GitHub issues.",
+      "config": {
+        "agent": {
+          "id": "issue-investigator",
+          "name": "Issue Investigator",
+          "instructions": "Read GitHub issues and extract the problem, context, and relevant details.",
+          "tools": ["fetch_github_issue"]
+        }
+      }
+    },
+    {
+      "id": "duplicate_detective",
+      "kind": "agent",
+      "label": "Duplicate Detective",
+      "description": "Identifies potentially duplicate issues and links related discussions.",
+      "config": {
+        "agent": {
+          "id": "duplicate-detective",
+          "name": "Duplicate Detective",
+          "instructions": "Identify potentially duplicate issues and link related discussions.",
+          "tools": ["search_duplicate_issues"]
+        }
+      }
+    },
+    {
+      "id": "triage",
+      "kind": "agent",
+      "label": "Triage Agent",
+      "description": "Categorizes issues by type and priority with explanations.",
+      "config": {
+        "agent": {
+          "id": "triage-agent",
+          "name": "Triage Agent",
+          "instructions": "Categorize issues by type and priority with explanations.",
+          "tools": ["categorize_issue"]
+        }
+      }
+    },
+    {
+      "id": "quality_reviewer",
+      "kind": "agent",
+      "label": "Quality Reviewer",
+      "description": "Checks findings for accuracy and flags uncertain conclusions.",
+      "config": {
+        "agent": {
+          "id": "quality-reviewer",
+          "name": "Quality Reviewer",
+          "instructions": "Check findings for accuracy and flag uncertain conclusions.",
+          "tools": ["approval_request"]
+        }
+      }
+    },
+    {
+      "id": "report",
+      "kind": "agent",
+      "label": "Report Agent",
+      "description": "Produces a clear daily summary and persistent checkpoint report for developers.",
+      "config": {
+        "agent": {
+          "id": "report-agent",
+          "name": "Report Agent",
+          "instructions": "Produce a clear daily summary and checkpoint report for developers.",
+          "tools": ["generate_issue_report", "create_ticket"]
+        }
+      }
+    },
+    {
+      "id": "approval",
+      "kind": "approval",
+      "label": "Policy Approval",
+      "description": "Human or policy gate before final report publication or ticketing.",
+      "config": {
+        "approvalId": "policy-approval",
+        "reason": "Review investigation report before external ticket creation or publication.",
+        "required": true
+      }
+    },
+    {
+      "id": "final",
+      "kind": "output",
+      "label": "Final Output",
+      "description": "Stable workflow result returned to callers.",
+      "config": {
+        "inputFrom": "nodes.report"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "input-investigator",
+      "source": "input",
+      "target": "investigator",
+      "kind": "next"
+    },
+    {
+      "id": "investigator-duplicate",
+      "source": "investigator",
+      "target": "duplicate_detective",
+      "kind": "next"
+    },
+    {
+      "id": "duplicate-triage",
+      "source": "duplicate_detective",
+      "target": "triage",
+      "kind": "next"
+    },
+    {
+      "id": "triage-quality",
+      "source": "triage",
+      "target": "quality_reviewer",
+      "kind": "next"
+    },
+    {
+      "id": "quality-report",
+      "source": "quality_reviewer",
+      "target": "report",
+      "kind": "next"
+    },
+    {
+      "id": "report-approval",
+      "source": "report",
+      "target": "approval",
+      "kind": "next"
+    },
+    {
+      "id": "approval-final",
+      "source": "approval",
+      "target": "final",
+      "kind": "next"
+    }
+  ],
+  "metadata": {
+    "source": "mystery-club-refinement",
+    "agentId": "mystery-club",
+    "modalities": [
+      "text"
+    ],
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "workflow"
+  }
+}

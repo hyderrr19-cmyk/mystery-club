@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "fix/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Validate JSON project specifications
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          for (const file of ['omega.agent.json', 'omega.workflow.json', 'omega.capabilities.json']) {
+            JSON.parse(fs.readFileSync(file, 'utf8'));
+            console.log('Valid JSON:', file);
+          }
+          const agent = JSON.parse(fs.readFileSync('omega.agent.json', 'utf8'));
+          const capabilities = JSON.parse(fs.readFileSync('omega.capabilities.json', 'utf8'));
+          const workflow = JSON.parse(fs.readFileSync('omega.workflow.json', 'utf8'));
+          const declared = new Set(capabilities.tools.map(tool => tool.name));
+          for (const name of agent.tools) {
+            if (!declared.has(name)) throw new Error('Agent tool missing from capabilities: ' + name);
+          }
+          for (const node of workflow.nodes.filter(node => node.kind === 'agent')) {
+            for (const name of node.config?.agent?.tools ?? []) {
+              if (!declared.has(name)) throw new Error('Workflow tool missing from capabilities: ' + name);
+            }
+          }
+          const ids = new Set(workflow.nodes.map(node => node.id));
+          for (const edge of workflow.edges) {
+            if (!ids.has(edge.source) || !ids.has(edge.target)) {
+              throw new Error('Workflow edge references missing node: ' + edge.id);
+            }
+          }
+          const approvalIndex = workflow.nodes.findIndex(node => node.id === 'approval');
+          const finalNode = workflow.nodes.find(node => node.id === 'final');
+          if (approvalIndex < 0 || finalNode?.config?.inputFrom !== 'nodes.approval') {
+            throw new Error('Final workflow output must consume the approval checkpoint.');
+          }
+          console.log('Agent, workflow, and capability references are consistent.');
+          NODE
+      - name: Run automated tests
+        run: npm test

@@ -27,7 +27,7 @@ export function logMessage(level: "INFO" | "WARN" | "ERROR" | "CHECKPOINT", mess
   console.log(logEntry.trim());
 }
 
-export function saveCheckpoint(stepName: string, data: any, input: any) {
+export function saveCheckpoint(stepName: string, data: any, input: any = { owner: "unattended", repo: "runner", issueNumber: 0 }) {
   const CHECKPOINT_DIR = checkpointDir(input);
   ensureDir(CHECKPOINT_DIR);
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -37,7 +37,7 @@ export function saveCheckpoint(stepName: string, data: any, input: any) {
   logMessage("CHECKPOINT", `Saved checkpoint for step: ${stepName}`);
 }
 
-export function loadLatestCheckpoint(input: any) {
+export function loadLatestCheckpoint(input: any = { owner: "unattended", repo: "runner", issueNumber: 0 }) {
   const CHECKPOINT_DIR = checkpointDir(input);
   const latestPath = path.join(CHECKPOINT_DIR, "latest.json");
   if (fs.existsSync(latestPath)) {

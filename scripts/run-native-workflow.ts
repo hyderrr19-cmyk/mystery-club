@@ -17,8 +17,8 @@ async function main() {
   });
 
   const input = {
-    owner: process.env.GITHUB_OWNER || "hyderrr19-cmyk",
-    repo: process.env.GITHUB_REPO || "mystery-club",
+    owner: process.env.GITHUB_OWNER || "mystery-club",
+    repo: process.env.GITHUB_REPO || "github-issue-detective",
     issueNumber: Number(process.env.GITHUB_ISSUE_NUMBER || "1"),
     objective: "Investigate this GitHub issue. Use the assigned tool, preserve the repository and issue identifiers, and pass findings to the next specialist."
   };

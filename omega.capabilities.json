@@ -9,98 +9,241 @@
     {
       "name": "fetch_github_issue",
       "description": "Fetches a GitHub issue using real GitHub API or offline mock fallback.",
-      "inputSchema": { "type": "object", "additionalProperties": true },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
       "annotations": {
         "title": "Fetch GitHub Issue",
         "readOnly": true,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
-        "approval": { "mode": "never", "reason": "Read-only inspection." },
-        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
-        "provenance": { "kind": "local", "source": "mystery-club" }
+        "approval": {
+          "mode": "never",
+          "reason": "Read-only inspection."
+        },
+        "evidence": {
+          "required": true,
+          "kinds": [
+            "argument_keys",
+            "content_preview"
+          ],
+          "maxPreviewChars": 1200
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "mystery-club"
+        }
       },
-      "result": { "scaffoldStatus": "ready" }
+      "result": {
+        "scaffoldStatus": "ready"
+      }
     },
     {
       "name": "search_duplicate_issues",
       "description": "Searches repository issues for duplicates.",
-      "inputSchema": { "type": "object", "additionalProperties": true },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
       "annotations": {
         "title": "Search Duplicate Issues",
         "readOnly": true,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
-        "approval": { "mode": "never", "reason": "Read-only search." },
-        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
-        "provenance": { "kind": "local", "source": "mystery-club" }
+        "approval": {
+          "mode": "never",
+          "reason": "Read-only search."
+        },
+        "evidence": {
+          "required": true,
+          "kinds": [
+            "argument_keys",
+            "content_preview"
+          ],
+          "maxPreviewChars": 1200
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "mystery-club"
+        }
       },
-      "result": { "scaffoldStatus": "ready" }
+      "result": {
+        "scaffoldStatus": "ready"
+      }
     },
     {
       "name": "categorize_issue",
       "description": "Categorizes issue type and priority.",
-      "inputSchema": { "type": "object", "additionalProperties": true },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
       "annotations": {
         "title": "Categorize Issue",
         "readOnly": true,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
-        "approval": { "mode": "never", "reason": "Read-only categorization." },
-        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
-        "provenance": { "kind": "local", "source": "mystery-club" }
+        "approval": {
+          "mode": "never",
+          "reason": "Read-only categorization."
+        },
+        "evidence": {
+          "required": true,
+          "kinds": [
+            "argument_keys",
+            "content_preview"
+          ],
+          "maxPreviewChars": 1200
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "mystery-club"
+        }
       },
-      "result": { "scaffoldStatus": "ready" }
+      "result": {
+        "scaffoldStatus": "ready"
+      }
     },
     {
       "name": "generate_issue_report",
       "description": "Generates the comprehensive issue investigation report.",
-      "inputSchema": { "type": "object", "additionalProperties": true },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
       "annotations": {
         "title": "Generate Issue Report",
         "readOnly": false,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
-        "approval": { "mode": "never", "reason": "Report generation." },
-        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
-        "provenance": { "kind": "local", "source": "mystery-club" }
+        "approval": {
+          "mode": "never",
+          "reason": "Report generation."
+        },
+        "evidence": {
+          "required": true,
+          "kinds": [
+            "argument_keys",
+            "content_preview"
+          ],
+          "maxPreviewChars": 1200
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "mystery-club"
+        }
       },
-      "result": { "scaffoldStatus": "ready" }
+      "result": {
+        "scaffoldStatus": "ready"
+      }
+    },
+    {
+      "name": "quality_review",
+      "description": "Checks that issue fetching, duplicate detection, triage, and report generation completed before approval.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Quality Review",
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": {
+          "mode": "never",
+          "reason": "Read-only quality review."
+        },
+        "evidence": {
+          "required": true,
+          "kinds": [
+            "argument_keys",
+            "content_preview"
+          ],
+          "maxPreviewChars": 1200
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "mystery-club"
+        }
+      },
+      "result": {
+        "scaffoldStatus": "ready"
+      }
     },
     {
       "name": "create_ticket",
-      "description": "Creates an external ticket (gated by explicit human approval).",
-      "inputSchema": { "type": "object", "additionalProperties": true },
+      "description": "Approval-gated placeholder for optional external ticket creation. Current implementation does not connect to a ticket service or create tickets.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
       "annotations": {
         "title": "Create Ticket",
         "readOnly": false,
         "destructive": false,
         "idempotent": false,
         "risk": "high",
-        "approval": { "mode": "always", "reason": "Requires explicit human approval." },
-        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
-        "provenance": { "kind": "local", "source": "mystery-club" }
+        "approval": {
+          "mode": "always",
+          "reason": "Requires explicit human approval."
+        },
+        "evidence": {
+          "required": true,
+          "kinds": [
+            "argument_keys",
+            "content_preview"
+          ],
+          "maxPreviewChars": 1200
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "mystery-club"
+        }
       },
-      "result": { "scaffoldStatus": "approval_required" }
+      "result": {
+        "scaffoldStatus": "approval_required",
+        "externalIntegration": "not_configured"
+      }
     },
     {
       "name": "approval_request",
       "description": "Create a reviewable approval request before external action.",
-      "inputSchema": { "type": "object", "additionalProperties": true },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
       "annotations": {
         "title": "Approval Request",
         "readOnly": false,
         "destructive": false,
         "idempotent": true,
         "risk": "high",
-        "approval": { "mode": "always", "reason": "Review required before external action." },
-        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
-        "provenance": { "kind": "local", "source": "mystery-club" }
+        "approval": {
+          "mode": "always",
+          "reason": "Review required before external action."
+        },
+        "evidence": {
+          "required": true,
+          "kinds": [
+            "argument_keys",
+            "content_preview"
+          ],
+          "maxPreviewChars": 1200
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "mystery-club"
+        }
       },
-      "result": { "scaffoldStatus": "approval_required" }
+      "result": {
+        "scaffoldStatus": "approval_required"
+      }
     }
   ],
   "skills": [
@@ -109,7 +252,10 @@
       "version": "1.0.0",
       "description": "Approval-aware execution skill for mystery club.",
       "instructions": "Require explicit human approval before external side effects.",
-      "metadata": { "source": "mystery-club", "preview": false }
+      "metadata": {
+        "source": "mystery-club",
+        "preview": false
+      }
     }
   ]
 }

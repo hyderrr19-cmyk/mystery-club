@@ -1,7 +1,7 @@
 {
   "id": "mystery-club-workflow",
   "name": "Mystery Club - GitHub Issue Detective Workflow",
-  "description": "Multi-agent workflow for investigating GitHub issues with Issue Investigator, Duplicate Detective, Triage Agent, Quality Reviewer, and Report Agent.",
+  "description": "Sequential issue investigation: fetch, duplicate detection, triage, quality review, report generation, then a human approval checkpoint.",
   "entryNodeIds": [
     "input"
   ],
@@ -23,7 +23,9 @@
           "id": "issue-investigator",
           "name": "Issue Investigator",
           "instructions": "Read GitHub issues and extract the problem, context, and relevant details.",
-          "tools": ["fetch_github_issue"]
+          "tools": [
+            "fetch_github_issue"
+          ]
         }
       }
     },
@@ -37,7 +39,9 @@
           "id": "duplicate-detective",
           "name": "Duplicate Detective",
           "instructions": "Identify potentially duplicate issues and link related discussions.",
-          "tools": ["search_duplicate_issues"]
+          "tools": [
+            "search_duplicate_issues"
+          ]
         }
       }
     },
@@ -51,7 +55,9 @@
           "id": "triage-agent",
           "name": "Triage Agent",
           "instructions": "Categorize issues by type and priority with explanations.",
-          "tools": ["categorize_issue"]
+          "tools": [
+            "categorize_issue"
+          ]
         }
       }
     },
@@ -64,8 +70,10 @@
         "agent": {
           "id": "quality-reviewer",
           "name": "Quality Reviewer",
-          "instructions": "Check findings for accuracy and flag uncertain conclusions.",
-          "tools": ["approval_request"]
+          "instructions": "Review the completed issue investigation by running quality_review. Pass the workflow issue context through unchanged. Do not request approval or perform external actions.",
+          "tools": [
+            "quality_review"
+          ]
         }
       }
     },
@@ -78,8 +86,10 @@
         "agent": {
           "id": "report-agent",
           "name": "Report Agent",
-          "instructions": "Produce a clear daily summary and checkpoint report for developers.",
-          "tools": ["generate_issue_report", "create_ticket"]
+          "instructions": "Generate the investigation report from the completed issue, duplicate-search, and triage results. Do not create tickets or perform external actions.",
+          "tools": [
+            "generate_issue_report"
+          ]
         }
       }
     },
@@ -87,10 +97,10 @@
       "id": "approval",
       "kind": "approval",
       "label": "Policy Approval",
-      "description": "Human or policy gate before final report publication or ticketing.",
+      "description": "Human approval checkpoint after the investigation report; no external action is performed by this workflow.",
       "config": {
         "approvalId": "policy-approval",
-        "reason": "Review investigation report before external ticket creation or publication.",
+        "reason": "Review the completed investigation report before any optional external action. This workflow itself does not create tickets.",
         "required": true
       }
     },
@@ -100,7 +110,7 @@
       "label": "Final Output",
       "description": "Stable workflow result returned to callers.",
       "config": {
-        "inputFrom": "nodes.report"
+        "inputFrom": "nodes.approval"
       }
     }
   ],

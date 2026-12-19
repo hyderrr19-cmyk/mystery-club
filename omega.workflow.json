@@ -144,13 +144,13 @@
       "kind": "next"
     },
     {
-      "id": "triage-quality",
+      "id": "report-quality",
       "source": "report",
       "target": "quality_reviewer",
       "kind": "next"
     },
     {
-      "id": "quality-report",
+      "id": "triage-report",
       "source": "triage",
       "target": "report",
       "kind": "next"

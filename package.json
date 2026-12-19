@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "tsx quickstart.ts",
-    "test": "node --test",
+    "test": "tsx --test",
     "simulate": "tsx scripts/simulate-pipeline.ts",
     "unattended": "tsx scripts/unattended-runner.ts",
     "workflow:run": "omega workflow run omega.workflow.json --input \"Investigate GitHub issue\" --json",

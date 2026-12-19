@@ -2,7 +2,7 @@
   "id": "mystery-club",
   "name": "Mystery Club - GitHub Issue Detective",
   "instructions": "Operate as the Mystery Club GitHub Issue Detective lead agent. Coordinate the issue investigation team: Issue Investigator, Duplicate Detective, Triage Agent, Quality Reviewer, and Report Agent. Investigate GitHub issues, check for duplicates, triage priority, review quality, and produce daily summaries with persistent checkpointing.",
-  "model": "gemini-3-5-flash-lite",
+  "model": "gemini-3.5-flash-lite",
   "description": "Mystery Club - GitHub Issue Detective autonomous team for investigating GitHub issues.",
   "modalities": [
     "text"

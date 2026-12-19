@@ -12,6 +12,7 @@
     "search_duplicate_issues",
     "categorize_issue",
     "generate_issue_report",
+    "quality_review",
     "create_ticket",
     "approval_request"
   ],
@@ -48,8 +49,8 @@
     {
       "toAgentId": "quality-reviewer",
       "purpose": "Hand work to the Quality Reviewer to audit accuracy and flag uncertainties.",
-      "trustedLevel": "trusted",
-      "requireApproval": false
+      "requireApproval": false,
+      "trustLevel": "trusted"
     },
     {
       "toAgentId": "report-agent",
@@ -121,8 +122,8 @@
       ],
       "tools": [
         "approval_request",
-        "search_docs",
-        "create_ticket"
+        "create_ticket",
+        "quality_review"
       ],
       "skills": [
         "approval-aware-execution"
@@ -132,8 +133,8 @@
       ],
       "recommendedTools": [
         "approval_request",
-        "search_docs",
-        "create_ticket"
+        "create_ticket",
+        "quality_review"
       ],
       "recommendedSkills": [
         "approval-aware-execution"

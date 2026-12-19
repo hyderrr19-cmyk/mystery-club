@@ -8,7 +8,8 @@ function checkpointDir(input: any) {
   const owner = String(input?.owner || "unknown").toLowerCase().replace(/[^a-z0-9-]/g, "_");
   const repo = String(input?.repo || "unknown").toLowerCase().replace(/[^a-z0-9._-]/g, "_");
   const issueNumber = String(input?.issueNumber || "unknown").replace(/[^0-9]/g, "");
-  return path.join(CHECKPOINT_ROOT, owner, repo, `issue-${issueNumber || "unknown"}`);
+  const runId = String(input?.runId || "legacy").toLowerCase().replace(/[^a-z0-9-]/g, "_");
+  return path.join(CHECKPOINT_ROOT, owner, repo, `issue-${issueNumber || "unknown"}`, `run-${runId}`);
 }
 const LOG_DIR = path.join(".omega", "logs");
 
@@ -77,6 +78,7 @@ const issueInputSchema = jsonObjectSchema({
   owner: { type: "string", description: "GitHub repository owner" },
   repo: { type: "string", description: "GitHub repository name" },
   issueNumber: { type: "number", description: "GitHub issue number" },
+  runId: { type: "string", description: "Unique identifier for this workflow execution; preserve unchanged across all tools" },
   mockIssue: { type: "object", description: "Optional mock issue data for offline execution when GitHub token is absent" }
 }, {
   additionalProperties: true,

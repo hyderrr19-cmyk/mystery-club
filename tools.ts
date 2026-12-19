@@ -2,7 +2,14 @@ import { jsonObjectSchema, tool } from "@future-agi/omega-core";
 import * as fs from "fs";
 import * as path from "path";
 
-const CHECKPOINT_DIR = path.join(".omega", "checkpoints");
+const CHECKPOINT_ROOT = path.join(".omega", "checkpoints");
+
+function checkpointDir(input: any) {
+  const owner = String(input?.owner || "unknown").toLowerCase().replace(/[^a-z0-9-]/g, "_");
+  const repo = String(input?.repo || "unknown").toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+  const issueNumber = String(input?.issueNumber || "unknown").replace(/[^0-9]/g, "");
+  return path.join(CHECKPOINT_ROOT, owner, repo, `issue-${issueNumber || "unknown"}`);
+}
 const LOG_DIR = path.join(".omega", "logs");
 
 function ensureDir(dir: string) {
@@ -20,7 +27,8 @@ export function logMessage(level: "INFO" | "WARN" | "ERROR" | "CHECKPOINT", mess
   console.log(logEntry.trim());
 }
 
-export function saveCheckpoint(stepName: string, data: any) {
+export function saveCheckpoint(stepName: string, data: any, input: any) {
+  const CHECKPOINT_DIR = checkpointDir(input);
   ensureDir(CHECKPOINT_DIR);
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
   const filename = path.join(CHECKPOINT_DIR, `${timestamp}-${stepName}.json`);
@@ -29,7 +37,8 @@ export function saveCheckpoint(stepName: string, data: any) {
   logMessage("CHECKPOINT", `Saved checkpoint for step: ${stepName}`);
 }
 
-export function loadLatestCheckpoint() {
+export function loadLatestCheckpoint(input: any) {
+  const CHECKPOINT_DIR = checkpointDir(input);
   const latestPath = path.join(CHECKPOINT_DIR, "latest.json");
   if (fs.existsSync(latestPath)) {
     try {
@@ -44,7 +53,8 @@ export function loadLatestCheckpoint() {
   return null;
 }
 
-function loadCheckpointByStep(stepName: string) {
+function loadCheckpointByStep(stepName: string, input: any) {
+  const CHECKPOINT_DIR = checkpointDir(input);
   ensureDir(CHECKPOINT_DIR);
 
   const files = fs.readdirSync(CHECKPOINT_DIR)
@@ -151,7 +161,7 @@ export const mysteryClubTools = [
         timestamp: new Date().toISOString()
       };
 
-      saveCheckpoint("fetch_github_issue", result);
+      saveCheckpoint("fetch_github_issue", result, input);
       return result;
     }
   }),
@@ -194,7 +204,7 @@ export const mysteryClubTools = [
           const items = data.items || [];
           
           // Get current issue details from latest checkpoint if available to compare titles/bodies
-          const issueCheckpoint = loadCheckpointByStep("fetch_github_issue");
+          const issueCheckpoint = loadCheckpointByStep("fetch_github_issue", input);
           const currentIssue = issueCheckpoint?.issue;
           if (!currentIssue) {
             throw new Error("Current issue details not found in checkpoint.");
@@ -254,7 +264,7 @@ export const mysteryClubTools = [
         timestamp: new Date().toISOString()
       };
 
-      saveCheckpoint("search_duplicate_issues", result);
+      saveCheckpoint("search_duplicate_issues", result, input);
       return result;
     }
   }),
@@ -271,7 +281,7 @@ export const mysteryClubTools = [
       approval: { mode: "never", reason: "Categorization is read-only." }
     },
     async execute(input, context) {
-      const issueCheckpoint = loadCheckpointByStep("fetch_github_issue");
+      const issueCheckpoint = loadCheckpointByStep("fetch_github_issue", input);
       const issue = issueCheckpoint?.issue;
       const issueBody = `${issue?.title || ""} ${issue?.body || ""}`.toLowerCase();
 
@@ -312,7 +322,7 @@ export const mysteryClubTools = [
         timestamp: new Date().toISOString()
       };
 
-      saveCheckpoint("categorize_issue", result);
+      saveCheckpoint("categorize_issue", result, input);
       return result;
     }
   }),
@@ -330,9 +340,9 @@ export const mysteryClubTools = [
       approval: { mode: "never", reason: "Local report generation only." }
     },
     async execute(input, context) {
-      const issueData = loadCheckpointByStep("fetch_github_issue");
-      const duplicateData = loadCheckpointByStep("search_duplicate_issues");
-      const triageData = loadCheckpointByStep("categorize_issue");
+      const issueData = loadCheckpointByStep("fetch_github_issue", input);
+      const duplicateData = loadCheckpointByStep("search_duplicate_issues", input);
+      const triageData = loadCheckpointByStep("categorize_issue", input);
 
       const issue = issueData?.issue;
       const classification = triageData?.classification;
@@ -399,7 +409,7 @@ Review the issue classification and any potential duplicates before taking actio
         timestamp: new Date().toISOString()
       };
 
-      saveCheckpoint("generate_issue_report", result);
+      saveCheckpoint("generate_issue_report", result, input);
       return result;
     }
   }),
@@ -417,10 +427,10 @@ Review the issue classification and any potential duplicates before taking actio
       approval: { mode: "never", reason: "Read-only quality review." }
     },
     async execute(input, context) {
-      const issueData = loadCheckpointByStep("fetch_github_issue");
-      const duplicateData = loadCheckpointByStep("search_duplicate_issues");
-      const triageData = loadCheckpointByStep("categorize_issue");
-      const reportData = loadCheckpointByStep("generate_issue_report");
+      const issueData = loadCheckpointByStep("fetch_github_issue", input);
+      const duplicateData = loadCheckpointByStep("search_duplicate_issues", input);
+      const triageData = loadCheckpointByStep("categorize_issue", input);
+      const reportData = loadCheckpointByStep("generate_issue_report", input);
 
       const checks = {
         issueFetched: !!issueData?.issue,
@@ -441,7 +451,7 @@ Review the issue classification and any potential duplicates before taking actio
         timestamp: new Date().toISOString()
       };
 
-      saveCheckpoint("quality_review", result);
+      saveCheckpoint("quality_review", result, input);
       return result;
     }
   }),
@@ -466,7 +476,7 @@ Review the issue classification and any potential duplicates before taking actio
         timestamp: new Date().toISOString()
       };
 
-      saveCheckpoint("create_ticket", result);
+      saveCheckpoint("create_ticket", result, input);
       return result;
     }
   }),
@@ -484,7 +494,7 @@ Review the issue classification and any potential duplicates before taking actio
       approval: { mode: "always", reason: "Explicit human review required." }
     },
     async execute(input, context) {
-      const review = loadCheckpointByStep("quality_review");
+      const review = loadCheckpointByStep("quality_review", input);
 
       const result = {
         tool: "approval_request",
@@ -494,7 +504,7 @@ Review the issue classification and any potential duplicates before taking actio
         timestamp: new Date().toISOString()
       };
 
-      saveCheckpoint("approval_request", result);
+      saveCheckpoint("approval_request", result, input);
       return result;
     }
   })

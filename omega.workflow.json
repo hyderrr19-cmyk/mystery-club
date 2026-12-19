@@ -22,10 +22,11 @@
         "agent": {
           "id": "issue-investigator",
           "name": "Issue Investigator",
-          "instructions": "Read GitHub issues and extract the problem, context, and relevant details.",
+          "instructions": "Read GitHub issues and extract the problem, context, and relevant details. You MUST call fetch_github_issue exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result.",
           "tools": [
             "fetch_github_issue"
-          ]
+          ],
+          "model": "google:gemini-3.5-flash-lite"
         }
       }
     },
@@ -38,10 +39,11 @@
         "agent": {
           "id": "duplicate-detective",
           "name": "Duplicate Detective",
-          "instructions": "Identify potentially duplicate issues and link related discussions.",
+          "instructions": "Identify potentially duplicate issues and link related discussions. You MUST call search_duplicate_issues exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result.",
           "tools": [
             "search_duplicate_issues"
-          ]
+          ],
+          "model": "google:gemini-3.5-flash-lite"
         }
       }
     },
@@ -54,10 +56,11 @@
         "agent": {
           "id": "triage-agent",
           "name": "Triage Agent",
-          "instructions": "Categorize issues by type and priority with explanations.",
+          "instructions": "Categorize issues by type and priority with explanations. You MUST call categorize_issue exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result.",
           "tools": [
             "categorize_issue"
-          ]
+          ],
+          "model": "google:gemini-3.5-flash-lite"
         }
       }
     },
@@ -70,10 +73,11 @@
         "agent": {
           "id": "quality-reviewer",
           "name": "Quality Reviewer",
-          "instructions": "Review the completed issue investigation by running quality_review. Pass the workflow issue context through unchanged. Do not request approval or perform external actions.",
+          "instructions": "Review the completed issue investigation by running quality_review. Pass the workflow issue context through unchanged. Do not request approval or perform external actions. You MUST call quality_review exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result.",
           "tools": [
             "quality_review"
-          ]
+          ],
+          "model": "google:gemini-3.5-flash-lite"
         }
       }
     },
@@ -86,10 +90,11 @@
         "agent": {
           "id": "report-agent",
           "name": "Report Agent",
-          "instructions": "Generate the investigation report from the completed issue, duplicate-search, and triage results. Do not create tickets or perform external actions.",
+          "instructions": "Generate the investigation report from the completed issue, duplicate-search, and triage results. Do not create tickets or perform external actions. You MUST call generate_issue_report exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result.",
           "tools": [
             "generate_issue_report"
-          ]
+          ],
+          "model": "google:gemini-3.5-flash-lite"
         }
       }
     },
@@ -135,19 +140,19 @@
     },
     {
       "id": "triage-quality",
-      "source": "triage",
+      "source": "report",
       "target": "quality_reviewer",
       "kind": "next"
     },
     {
       "id": "quality-report",
-      "source": "quality_reviewer",
+      "source": "triage",
       "target": "report",
       "kind": "next"
     },
     {
       "id": "report-approval",
-      "source": "report",
+      "source": "quality_reviewer",
       "target": "approval",
       "kind": "next"
     },

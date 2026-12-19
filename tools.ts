@@ -285,11 +285,14 @@ export const mysteryClubTools = [
 
       let priority = "P2 - Medium";
       let type = "bug";
+      let explanation = "P2 - Medium because the available issue details do not identify a critical outage, application crash, security exposure, or data-loss event.";
 
       if (/security|data loss|production down|critical failure/.test(issueBody)) {
         priority = "P0 - Critical";
+        explanation = "P0 - Critical because the issue details indicate a security incident, data loss, production outage, or critical failure. Confirm the actual scope and impact during human review.";
       } else if (/crash|outage|oom|memory leak/.test(issueBody)) {
         priority = "P1 - High";
+        explanation = "P1 - High because the issue explicitly describes an application crash, outage, out-of-memory failure, or memory leak. The available description does not establish a production-wide outage, security exposure, or data loss, so P0 is not supported by the current evidence.";
       }
 
       if (/feature request|enhancement/.test(issueBody)) {
@@ -304,7 +307,7 @@ export const mysteryClubTools = [
         classification: {
           type,
           priority,
-          explanation: `Classification based on issue title and description.`
+          explanation
         },
         timestamp: new Date().toISOString()
       };

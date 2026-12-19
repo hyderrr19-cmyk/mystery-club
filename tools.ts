@@ -4,7 +4,7 @@ import * as path from "path";
 
 const CHECKPOINT_ROOT = path.join(".omega", "checkpoints");
 
-function checkpointDir(input: any) {
+export function checkpointDir(input: any) {
   const owner = String(input?.owner || "unknown").toLowerCase().replace(/[^a-z0-9-]/g, "_");
   const repo = String(input?.repo || "unknown").toLowerCase().replace(/[^a-z0-9._-]/g, "_");
   const issueNumber = String(input?.issueNumber || "unknown").replace(/[^0-9]/g, "");

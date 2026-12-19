@@ -12,6 +12,8 @@ permissions:
 
 jobs:
   sonar:
+    # SonarQube Cloud is activated after the project key, organization, and token are configured.
+    if: ${{ secrets.SONAR_TOKEN != '' && vars.SONAR_PROJECT_KEY != '' && vars.SONAR_ORGANIZATION != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,16 +29,6 @@ jobs:
         run: npm ci
       - name: TypeScript typecheck
         run: npm run typecheck
-      - name: Check SonarQube Cloud configuration
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
-          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
-        run: |
-          if [ -z "$SONAR_TOKEN" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$SONAR_ORGANIZATION" ]; then
-            echo "::error::Configure SONAR_TOKEN secret and SONAR_PROJECT_KEY / SONAR_ORGANIZATION repository variables."
-            exit 1
-          fi
       - name: SonarQube Cloud scan
         uses: SonarSource/sonarqube-scan-action@v5
         env:

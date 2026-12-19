@@ -4,6 +4,7 @@ import {
   type AgentWorkflow
 } from "@future-agi/omega-core";
 import workflowJson from "../omega.workflow.json" with { type: "json" };
+import { randomUUID } from "node:crypto";
 import { mysteryClubTools, logMessage } from "../tools.js";
 
 const MODEL = "google:gemini-3.5-flash-lite";
@@ -20,6 +21,7 @@ async function main() {
     owner: process.env.GITHUB_OWNER || "mystery-club",
     repo: process.env.GITHUB_REPO || "github-issue-detective",
     issueNumber: Number(process.env.GITHUB_ISSUE_NUMBER || "1"),
+    runId: randomUUID(),
     objective: "Investigate this GitHub issue. Use the assigned tool, preserve the repository and issue identifiers, and pass findings to the next specialist."
   };
 
@@ -27,7 +29,8 @@ async function main() {
     workflowId: workflow.id,
     model: MODEL,
     repository: input.owner + "/" + input.repo,
-    issueNumber: input.issueNumber
+    issueNumber: input.issueNumber,
+    runId: input.runId
   });
 
   const result = await app.runWorkflow(workflow, input, {

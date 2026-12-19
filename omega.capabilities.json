@@ -178,7 +178,7 @@
     },
     {
       "name": "create_ticket",
-      "description": "Creates an external ticket (gated by explicit human approval).",
+      "description": "Approval-gated placeholder for optional external ticket creation. Current implementation does not connect to a ticket service or create tickets.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
@@ -207,7 +207,8 @@
         }
       },
       "result": {
-        "scaffoldStatus": "approval_required"
+        "scaffoldStatus": "approval_required",
+        "externalIntegration": "not_configured"
       }
     },
     {

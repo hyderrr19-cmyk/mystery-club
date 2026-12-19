@@ -27,7 +27,8 @@
             "fetch_github_issue"
           ],
           "model": "google:gemini-3.5-flash-lite"
-        }
+        },
+        "input": "Investigate GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. {{input.objective}}"
       }
     },
     {
@@ -44,7 +45,8 @@
             "search_duplicate_issues"
           ],
           "model": "google:gemini-3.5-flash-lite"
-        }
+        },
+        "input": "Investigate possible duplicates for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Previous investigator findings: {{nodes.investigator.content}}. You must use the original issue identifiers."
       }
     },
     {
@@ -61,7 +63,8 @@
             "categorize_issue"
           ],
           "model": "google:gemini-3.5-flash-lite"
-        }
+        },
+        "input": "Triage GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}} using its fetched details. Investigator findings: {{nodes.investigator.content}}. Duplicate analysis: {{nodes.duplicate_detective.content}}."
       }
     },
     {
@@ -78,7 +81,8 @@
             "quality_review"
           ],
           "model": "google:gemini-3.5-flash-lite"
-        }
+        },
+        "input": "Review the investigation and generated report for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Investigator: {{nodes.investigator.content}}. Duplicates: {{nodes.duplicate_detective.content}}. Triage: {{nodes.triage.content}}. Report: {{nodes.report.content}}. Do not change or invent identifiers."
       }
     },
     {
@@ -95,7 +99,8 @@
             "generate_issue_report"
           ],
           "model": "google:gemini-3.5-flash-lite"
-        }
+        },
+        "input": "Create a factual Markdown report for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Investigator findings: {{nodes.investigator.content}}. Duplicate analysis: {{nodes.duplicate_detective.content}}. Triage: {{nodes.triage.content}}."
       }
     },
     {

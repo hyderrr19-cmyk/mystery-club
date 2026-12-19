@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { randomUUID } from "node:crypto";
 import {
   mysteryClubTools,
   logMessage,
@@ -89,7 +90,8 @@ async function investigateIssue(issue: any) {
   const input = {
     owner: OWNER,
     repo: REPO,
-    issueNumber: issue.number
+    issueNumber: issue.number,
+    runId: randomUUID()
   };
 
   logMessage("INFO", `Investigating GitHub issue #${issue.number}: ${issue.title}`);
@@ -160,7 +162,7 @@ saveState(state);
         processedThisCycle,
         totalTrackedIssues: Object.keys(state.processed).length,
         timestamp: new Date().toISOString()
-      });
+      }, { owner: OWNER, repo: REPO, issueNumber: 0, runId: `unattended-cycle-${state.cycle}` });
     } catch (error: any) {
       logMessage("ERROR", `Cycle ${state.cycle} failed: ${error.message}`);
       saveState(state);

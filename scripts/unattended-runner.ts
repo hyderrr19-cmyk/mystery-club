@@ -170,11 +170,14 @@ async function runUnattendedHarness() {
   saveState(state);
 }
 
-      if (Date.now() - startTime + intervalMs < durationMs) {
-        await new Promise(resolve => setTimeout(resolve, intervalMs));
-      }
-  }
+      const remainingMs = durationMs - (Date.now() - startTime);
 
+if (remainingMs > 0) {
+  await new Promise(resolve =>
+    setTimeout(resolve, Math.min(intervalMs, remainingMs))
+  );
+}
+}
   logMessage("INFO", "Unattended execution duration completed.");
 if (failedCycles > 0) {
   throw new Error(`${failedCycles} unattended cycle(s) failed.`);

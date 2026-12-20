@@ -1,54 +1,91 @@
-import { mysteryClubTools, loadLatestCheckpoint, saveCheckpoint, logMessage } from "../tools.js";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import {
+  mysteryClubTools,
+  loadLatestCheckpoint,
+  logMessage,
+  checkpointDir
+} from "../tools.js";
+
+const input = {
+  owner: "mystery-club",
+  repo: "github-issue-detective",
+  issueNumber: 101,
+  runId: process.env.RUN_ID || "restart-demo-001"
+};
 
 async function simulateRealPipeline() {
-  logMessage("INFO", "=== Mystery Club: GitHub Issue Detective Pipeline (Full Integration) ===");
+  logMessage("INFO", `Starting pipeline with runId: ${input.runId}`);
 
-  // 1. Checkpoint recovery
-  const checkpoint = loadLatestCheckpoint();
-  let startStep = checkpoint ? checkpoint.step : null;
+  const latest = loadLatestCheckpoint(input);
+  logMessage("INFO", `Latest checkpoint: ${latest?.step || "none"}`);
+  logMessage("INFO", `Checkpoint directory: ${checkpointDir(input)}`);
 
-  // 1. Issue Investigator
-  if (startStep === "fetch_github_issue") {
-    logMessage("INFO", "Skipping 'fetch_github_issue' (recovered from checkpoint).");
-  } else {
-    logMessage("INFO", "--- 1. Issue Investigator ---");
-    const investigatorTool = mysteryClubTools.find(t => t.name === "fetch_github_issue")!;
-    const res = await investigatorTool.execute({ owner: "mystery-club", repo: "github-issue-detective", issueNumber: 101 }, {} as any);
-    logMessage("INFO", "Investigator Result:", res);
+  const steps = [
+    "fetch_github_issue",
+    "search_duplicate_issues",
+    "categorize_issue",
+    "generate_issue_report",
+    "quality_review"
+  ];
+
+  for (const step of steps) {
+    const checkpoint = loadLatestCheckpointForStep(step);
+
+    if (checkpoint && ["success", "passed"].includes(checkpoint.status)) {
+  logMessage("INFO", `Skipping ${step}: successful checkpoint found.`);
+  continue;
+}
+
+if (checkpoint) {
+  logMessage("WARN", `Retrying ${step}: previous checkpoint was not successful.`);
+}
+
+    logMessage("INFO", `Running step: ${step}`);
+
+    const agentTool = mysteryClubTools.find(t => t.name === step);
+    if (!agentTool) throw new Error(`Tool not found: ${step}`);
+
+    const result = await agentTool.execute(input, {} as any);
+
+    if (result?.status === "error") {
+      throw new Error(`${step} failed: ${JSON.stringify(result)}`);
+    }
+
+    logMessage("INFO", `Completed step: ${step}`, result);
+
+    if (step === "search_duplicate_issues" &&
+        process.env.STOP_AFTER_DUPLICATES === "true") {
+      logMessage("INFO", "Intentional stop after duplicate detection for restart test.");
+      return;
+    }
   }
 
-  // 2. Duplicate Detective
-  if (startStep === "search_duplicate_issues" || startStep === "fetch_github_issue") {
-    logMessage("INFO", "Skipping 'search_duplicate_issues' (recovered from checkpoint).");
-  } else {
-    logMessage("INFO", "--- 2. Duplicate Detective ---");
-    const dupTool = mysteryClubTools.find(t => t.name === "search_duplicate_issues")!;
-    const res = await dupTool.execute({ owner: "mystery-club", repo: "github-issue-detective" }, {} as any);
-    logMessage("INFO", "Duplicate Detective Result:", res);
-  }
+  logMessage("INFO", "Pipeline reached the human approval stage.");
+}
 
-  // 3. Triage Agent
-  logMessage("INFO", "--- 3. Triage Agent ---");
-  const triageTool = mysteryClubTools.find(t => t.name === "categorize_issue")!;
-  const triageRes = await triageTool.execute({}, {} as any);
-  logMessage("INFO", "Triage Result:", triageRes);
+function loadLatestCheckpointForStep(step: string) {
+  const dir = checkpointDir(input);
 
-  // 4. Report Agent
-  logMessage("INFO", "--- 4. Report Agent ---");
-  const reportTool = mysteryClubTools.find(t => t.name === "generate_issue_report")!;
-  const reportRes = await reportTool.execute({}, {} as any);
-  logMessage("INFO", "Report Result:", reportRes);
+  if (!fs.existsSync(dir)) return null;
 
-  // 5. External Action / Approval Gate
-  logMessage("INFO", "--- 5. External Action / Human Approval Gate ---");
-  const ticketTool = mysteryClubTools.find(t => t.name === "create_ticket")!;
-  const ticketRes = await ticketTool.execute({}, {} as any);
-  logMessage("INFO", "Ticket Action Result (Gated by Human Approval):", ticketRes);
+  const files = fs.readdirSync(dir)
+    .filter((file: string) => file.endsWith(`-${step}.json`))
+    .sort()
+    .reverse();
 
-  logMessage("INFO", "Pipeline execution finished successfully with real tool logic and checkpointing.");
+  if (!files.length) return null;
+
+  return JSON.parse(
+    fs.readFileSync(path.join(dir, files[0]), "utf-8")
+  );
 }
 
 simulateRealPipeline().catch(err => {
-  logMessage("ERROR", "Pipeline simulation failed", err);
+  console.error("Pipeline simulation failed:", err);
+  logMessage("ERROR", "Pipeline simulation failed", {
+    message: err instanceof Error ? err.message : String(err),
+    stack: err instanceof Error ? err.stack : undefined
+  });
   process.exit(1);
 });

@@ -111,6 +111,7 @@ async function investigateIssue(issue: any) {
 }
 
 async function runUnattendedHarness() {
+  let failedCycles = 0;
   if (!TOKEN) {
     throw new Error("GITHUB_TOKEN is required for live unattended execution.");
   }
@@ -134,7 +135,7 @@ async function runUnattendedHarness() {
   while (Date.now() - startTime < durationMs) {
     state.cycle++;
     logMessage("INFO", `--- Unattended Cycle ${state.cycle} ---`);
-saveState(state);
+    saveState(state);
 
     try {
       const issues = await fetchOpenIssues();
@@ -164,16 +165,20 @@ saveState(state);
         timestamp: new Date().toISOString()
       }, { owner: OWNER, repo: REPO, issueNumber: 0, runId: `unattended-cycle-${state.cycle}` });
     } catch (error: any) {
-      logMessage("ERROR", `Cycle ${state.cycle} failed: ${error.message}`);
-      saveState(state);
-    }
+  failedCycles++;
+  logMessage("ERROR", `Cycle ${state.cycle} failed: ${error.message}`);
+  saveState(state);
+}
 
-    if (Date.now() - startTime + intervalMs < durationMs) {
-      await new Promise(resolve => setTimeout(resolve, intervalMs));
-    }
+      if (Date.now() - startTime + intervalMs < durationMs) {
+        await new Promise(resolve => setTimeout(resolve, intervalMs));
+      }
   }
 
   logMessage("INFO", "Unattended execution duration completed.");
+if (failedCycles > 0) {
+  throw new Error(`${failedCycles} unattended cycle(s) failed.`);
+}
 }
 
 runUnattendedHarness().catch(error => {

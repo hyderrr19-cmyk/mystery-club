@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       duration_hours:
-        description: "Run duration (maximum 6 hours)"
+        description: "Run duration"
         required: true
         default: "6"
         type: choice
@@ -19,30 +19,130 @@ on:
 permissions:
   contents: read
   issues: read
+  actions: read
 
 jobs:
-  unattended:
+  segment_1:
+    name: Unattended segment 1
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 150
     steps:
       - name: Check out repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
+
       - name: Install dependencies
         run: npm ci
-      - name: Run unattended issue detective
+
+      - name: Run segment 1
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_OWNER: ${{ github.repository_owner }}
           GITHUB_REPO: ${{ github.event.repository.name }}
-          UNATTENDED_HOURS: ${{ inputs.duration_hours }}
+          UNATTENDED_HOURS: ${{ inputs.duration_hours == '6' && '2' || inputs.duration_hours }}
           UNATTENDED_INTERVAL_MINUTES: ${{ inputs.interval_minutes }}
         run: npm run unattended
-      - name: Upload execution evidence
+
+      - name: Upload segment 1 state
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ inputs.duration_hours == '6' && 'segment-1-state' || 'mystery-club-unattended-evidence' }}
+          path: |
+            .omega/logs/
+            .omega/checkpoints/
+            .omega/unattended-state.json
+            reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  segment_2:
+    name: Unattended segment 2
+    needs: segment_1
+    if: ${{ inputs.duration_hours == '6' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore segment 1 state
+        uses: actions/download-artifact@v4
+        with:
+          name: segment-1-state
+          path: .
+
+      - name: Run segment 2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+          UNATTENDED_HOURS: "2"
+          UNATTENDED_INTERVAL_MINUTES: ${{ inputs.interval_minutes }}
+        run: npm run unattended
+
+      - name: Upload segment 2 state
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: segment-2-state
+          path: |
+            .omega/logs/
+            .omega/checkpoints/
+            .omega/unattended-state.json
+            reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  segment_3:
+    name: Unattended segment 3
+    needs: segment_2
+    if: ${{ inputs.duration_hours == '6' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore segment 2 state
+        uses: actions/download-artifact@v4
+        with:
+          name: segment-2-state
+          path: .
+
+      - name: Run segment 3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+          UNATTENDED_HOURS: "2"
+          UNATTENDED_INTERVAL_MINUTES: ${{ inputs.interval_minutes }}
+        run: npm run unattended
+
+      - name: Upload final execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

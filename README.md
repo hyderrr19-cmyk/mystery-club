@@ -18,6 +18,7 @@ The classifier and duplicate matcher are heuristic. Their results are suggestion
 - Node.js 22.18 or later
 - npm
 - A GitHub token with read access to the target repository's issues
+- A Google API key for live native workflow execution
 
 Install dependencies and configure the repository:
 
@@ -28,9 +29,11 @@ export GITHUB_OWNER="your-owner"
 export GITHUB_REPO="your-repository"
 ```
 
-Keep real credentials in environment variables or a local `.env` file that is excluded from Git. Never commit tokens.
+Keep real credentials in environment variables or a local `.env` file that is excluded from Git. Never commit tokens or API keys.
 
 ## Run locally
+
+Run the local checks and simulation:
 
 ```bash
 npm run typecheck
@@ -40,7 +43,19 @@ omega workflow validate omega.workflow.json --json
 npm run simulate
 ```
 
-Run the implemented unattended polling harness:
+### Run the native Omega workflow
+
+Set the Google API key and the GitHub issue to investigate:
+
+```bash
+export GOOGLE_API_KEY="your-google-api-key"
+export GITHUB_ISSUE_NUMBER="1"
+npm run workflow:native
+```
+
+The native workflow uses the configured owner and repository, then runs the investigation graph. A successful execution is expected to pause with status `waiting` at the human approval checkpoint. This is intentional; it does not create an external ticket.
+
+### Run the unattended polling harness
 
 ```bash
 UNATTENDED_HOURS=6 UNATTENDED_INTERVAL_MINUTES=5 npm run unattended
@@ -56,23 +71,25 @@ A short smoke test can use `UNATTENDED_HOURS=0.01`; it does not demonstrate the 
 - `omega.capabilities.json` — declared tool and skill capabilities.
 - `omega.workflow.json` — sequential investigation graph and approval checkpoint.
 - `tools.ts` — GitHub API tools, duplicate search, triage, report generation, quality review, and approval placeholder.
+- `scripts/run-native-workflow.ts` — SDK-backed native workflow runner.
 - `scripts/unattended-runner.ts` — long-running GitHub polling harness.
 - `scripts/simulate-pipeline.ts` — local simulation path.
 - `.github/workflows/ci.yml` — typecheck, JSON/config consistency checks, and automated tests.
 - `.github/workflows/unattended.yml` — manually triggered unattended run with evidence artifact upload.
 - `.github/workflows/sonar.yml` — SonarQube Cloud scan, when its repository secret and variables are configured.
 
-The unattended polling harness invokes the implemented tools directly. It is a separate execution path from the native Omega workflow graph; a successful harness run does not by itself prove that the native Omega workflow has executed end to end.
+The unattended polling harness invokes the implemented tools directly. It is a separate execution path from the native Omega workflow graph; evidence from one path should not be presented as evidence for the other.
 
 ## Current verification and known limitations
 
-- The automated project-configuration test suite contains five tests.
+- The automated test suite contains nine passing tests covering checkpoint isolation and project/workflow configuration.
+- The native Omega workflow was run successfully twice locally. Both runs reached the expected human approval checkpoint and paused with status `waiting`.
+- Two successful native runs for the same issue produced separate checkpoint directories, confirming run isolation.
 - A six-hour unattended execution reached its duration-completed log marker and uploaded execution evidence (logs, checkpoints, state, and report). GitHub Actions marked the job cancelled at its six-hour hard timeout, so the workflow job did not finish with a successful conclusion.
 - The six-hour run processed one real issue. Later polling cycles found no changed issues; cycle count is not the number of issues investigated.
 - SonarQube Cloud's dashboard Quality Gate has passed. The GitHub Actions Sonar workflow skips its scan when `SONAR_TOKEN`, `SONAR_PROJECT_KEY`, or `SONAR_ORGANIZATION` is missing; a successful workflow run alone is not proof that a scan occurred.
 - The current `create_ticket` tool is an approval-gated placeholder. It does not connect to a ticket service or create external tickets.
 - The issue classifier and duplicate matcher are heuristic and need broader evaluation against varied real issues.
-- Native end-to-end execution of `omega.workflow.json` remains to be verified separately from the polling harness.
 
 ## Safety
 

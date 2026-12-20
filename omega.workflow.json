@@ -22,11 +22,13 @@
         "agent": {
           "id": "issue-investigator",
           "name": "Issue Investigator",
-          "instructions": "Read GitHub issues and extract the problem, context, and relevant details.",
+          "instructions": "Read GitHub issues and extract the problem, context, and relevant details. You MUST call fetch_github_issue exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
           "tools": [
             "fetch_github_issue"
-          ]
-        }
+          ],
+          "model": "google:gemini-3.5-flash-lite"
+        },
+        "input": "Investigate GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. {{input.objective}} Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
       }
     },
     {
@@ -38,11 +40,13 @@
         "agent": {
           "id": "duplicate-detective",
           "name": "Duplicate Detective",
-          "instructions": "Identify potentially duplicate issues and link related discussions.",
+          "instructions": "Identify potentially duplicate issues and link related discussions. You MUST call search_duplicate_issues exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
           "tools": [
             "search_duplicate_issues"
-          ]
-        }
+          ],
+          "model": "google:gemini-3.5-flash-lite"
+        },
+        "input": "Investigate possible duplicates for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Previous investigator findings: {{nodes.investigator.content}}. You must use the original issue identifiers. Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
       }
     },
     {
@@ -54,11 +58,13 @@
         "agent": {
           "id": "triage-agent",
           "name": "Triage Agent",
-          "instructions": "Categorize issues by type and priority with explanations.",
+          "instructions": "Categorize issues by type and priority with explanations. You MUST call categorize_issue exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
           "tools": [
             "categorize_issue"
-          ]
-        }
+          ],
+          "model": "google:gemini-3.5-flash-lite"
+        },
+        "input": "Triage GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}} using its fetched details. Investigator findings: {{nodes.investigator.content}}. Duplicate analysis: {{nodes.duplicate_detective.content}}. Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
       }
     },
     {
@@ -70,11 +76,13 @@
         "agent": {
           "id": "quality-reviewer",
           "name": "Quality Reviewer",
-          "instructions": "Review the completed issue investigation by running quality_review. Pass the workflow issue context through unchanged. Do not request approval or perform external actions.",
+          "instructions": "Review the completed issue investigation by running quality_review. Pass the workflow issue context through unchanged. Do not request approval or perform external actions. You MUST call quality_review exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
           "tools": [
             "quality_review"
-          ]
-        }
+          ],
+          "model": "google:gemini-3.5-flash-lite"
+        },
+        "input": "Review the investigation and generated report for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Investigator: {{nodes.investigator.content}}. Duplicates: {{nodes.duplicate_detective.content}}. Triage: {{nodes.triage.content}}. Report: {{nodes.report.content}}. Do not change or invent identifiers. Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
       }
     },
     {
@@ -86,11 +94,13 @@
         "agent": {
           "id": "report-agent",
           "name": "Report Agent",
-          "instructions": "Generate the investigation report from the completed issue, duplicate-search, and triage results. Do not create tickets or perform external actions.",
+          "instructions": "Generate the investigation report from the completed issue, duplicate-search, and triage results. Do not create tickets or perform external actions. You MUST call generate_issue_report exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
           "tools": [
             "generate_issue_report"
-          ]
-        }
+          ],
+          "model": "google:gemini-3.5-flash-lite"
+        },
+        "input": "Create a factual Markdown report for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Investigator findings: {{nodes.investigator.content}}. Duplicate analysis: {{nodes.duplicate_detective.content}}. Triage: {{nodes.triage.content}}. Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
       }
     },
     {
@@ -134,20 +144,20 @@
       "kind": "next"
     },
     {
-      "id": "triage-quality",
-      "source": "triage",
+      "id": "report-quality",
+      "source": "report",
       "target": "quality_reviewer",
       "kind": "next"
     },
     {
-      "id": "quality-report",
-      "source": "quality_reviewer",
+      "id": "triage-report",
+      "source": "triage",
       "target": "report",
       "kind": "next"
     },
     {
       "id": "report-approval",
-      "source": "report",
+      "source": "quality_reviewer",
       "target": "approval",
       "kind": "next"
     },

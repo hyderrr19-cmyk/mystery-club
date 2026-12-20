@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "tsx quickstart.ts",
-    "test": "node --test",
+    "test": "tsx --test",
     "simulate": "tsx scripts/simulate-pipeline.ts",
     "unattended": "tsx scripts/unattended-runner.ts",
     "workflow:run": "omega workflow run omega.workflow.json --input \"Investigate GitHub issue\" --json",
@@ -13,7 +13,8 @@
     "workflow": "npm run workflow:run",
     "framework": "omega framework check .omega/framework/*/omega.framework.json --json",
     "check:scaffold": "tsx scripts/check-scaffold.ts",
-    "prepack": "npm run check:scaffold"
+    "prepack": "npm run check:scaffold",
+    "workflow:native": "tsx scripts/run-native-workflow.ts"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0"

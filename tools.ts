@@ -3,6 +3,11 @@ import * as fs from "fs";
 import * as path from "path";
 
 const CHECKPOINT_ROOT = path.join(".omega", "checkpoints");
+const DEFAULT_CHECKPOINT_INPUT = {
+  owner: "unattended",
+  repo: "runner",
+  issueNumber: 0
+};
 
 export function checkpointDir(input: any) {
   const owner = String(input?.owner || "unknown").toLowerCase().replace(/[^a-z0-9-]/g, "_");
@@ -28,8 +33,8 @@ export function logMessage(level: "INFO" | "WARN" | "ERROR" | "CHECKPOINT", mess
   console.log(logEntry.trim());
 }
 
-export function saveCheckpoint(stepName: string, data: any, input: any = { owner: "unattended", repo: "runner", issueNumber: 0 }) {
-  const CHECKPOINT_DIR = checkpointDir(input);
+export function saveCheckpoint(stepName: string, data: any, input?: any) {
+  const CHECKPOINT_DIR = checkpointDir(input ?? DEFAULT_CHECKPOINT_INPUT);
   ensureDir(CHECKPOINT_DIR);
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
   const filename = path.join(CHECKPOINT_DIR, `${timestamp}-${stepName}.json`);
@@ -38,8 +43,8 @@ export function saveCheckpoint(stepName: string, data: any, input: any = { owner
   logMessage("CHECKPOINT", `Saved checkpoint for step: ${stepName}`);
 }
 
-export function loadLatestCheckpoint(input: any = { owner: "unattended", repo: "runner", issueNumber: 0 }) {
-  const CHECKPOINT_DIR = checkpointDir(input);
+export function loadLatestCheckpoint(input?: any) {
+  const CHECKPOINT_DIR = checkpointDir(input ?? DEFAULT_CHECKPOINT_INPUT);
   const latestPath = path.join(CHECKPOINT_DIR, "latest.json");
   if (fs.existsSync(latestPath)) {
     try {

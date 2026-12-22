@@ -2,6 +2,12 @@
 
 Mystery Club is an approval-aware GitHub issue investigation agent. It is designed to help maintainers understand incoming issues, find related reports, prioritize work, and produce reviewable evidence before any external action.
 
+## AI tools used
+
+- **Omega:** Agent orchestration, workflow execution, checkpointing, and human approval gates.
+- **Google Gemini (`gemini-3.5-flash-lite`):** Language model used by the agents for investigation and reasoning.
+- **Tirion:** AI-assisted development environment used to build the project.
+
 ## Investigation pipeline
 
 1. Fetch an issue from the GitHub API.

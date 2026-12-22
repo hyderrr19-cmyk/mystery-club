@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "quality-reviewer-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "quality-reviewer",
+            "bundleId": "mystery-club",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/quality-reviewer.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/mystery-club-quality-reviewer-agent-eval.json"
+  ],
+  "id": "mystery-club-quality-reviewer-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "quality-reviewer",
+        "bundleId": "mystery-club",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

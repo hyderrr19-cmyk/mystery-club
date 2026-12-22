@@ -1,0 +1,51 @@
+{
+  "agents": [
+    "../agents/issue-investigator.json",
+    "../agents/duplicate-detective.json",
+    "../agents/triage-agent.json",
+    "../agents/quality-reviewer.json",
+    "../agents/report-agent.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/issue-investigator.json",
+        "../agents/duplicate-detective.json",
+        "../agents/triage-agent.json",
+        "../agents/quality-reviewer.json",
+        "../agents/report-agent.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "mystery-club-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "role": "baseline",
+            "workflowId": "mystery-club-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/mystery-club-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "mystery-club-mystery-club-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "mystery-club",
+        "optimizer": "workflow",
+        "workflowId": "mystery-club-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/mystery-club-mystery-club-workflow-workflow-eval.json"
+  ]
+}

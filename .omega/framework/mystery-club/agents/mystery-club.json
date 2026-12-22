@@ -1,5 +1,5 @@
 {
-  "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Mystery Club.",
+  "description": "Mystery Club - GitHub Issue Detective autonomous team for investigating GitHub issues.",
   "guardrails": [
     {
       "builtin": "secrets",
@@ -13,11 +13,54 @@
       "severity": "warn"
     }
   ],
+  "handoffPolicies": [
+    {
+      "purpose": "Hand work to the Issue Investigator to extract problem details and context.",
+      "requireApproval": false,
+      "toAgentId": "issue-investigator",
+      "trustLevel": "trusted"
+    },
+    {
+      "purpose": "Hand work to the Duplicate Detective to identify related and duplicate issues.",
+      "requireApproval": false,
+      "toAgentId": "duplicate-detective",
+      "trustLevel": "trusted"
+    },
+    {
+      "purpose": "Hand work to the Triage Agent to classify issue priority and category.",
+      "requireApproval": false,
+      "toAgentId": "triage-agent",
+      "trustLevel": "trusted"
+    },
+    {
+      "purpose": "Hand work to the Quality Reviewer to audit accuracy and flag uncertainties.",
+      "requireApproval": false,
+      "toAgentId": "quality-reviewer",
+      "trustLevel": "trusted"
+    },
+    {
+      "purpose": "Hand work to the Report Agent to compile the daily summary and checkpoint state.",
+      "requireApproval": false,
+      "toAgentId": "report-agent",
+      "trustLevel": "trusted"
+    },
+    {
+      "purpose": "Route work to a human reviewer when policy approval or external action is required.",
+      "requireApproval": true,
+      "toAgentId": "human-reviewer",
+      "trustLevel": "review_required"
+    }
+  ],
   "handoffs": [
+    "issue-investigator",
+    "duplicate-detective",
+    "triage-agent",
+    "quality-reviewer",
+    "report-agent",
     "human-reviewer"
   ],
   "id": "mystery-club",
-  "instructions": "Operate as Reliable Local Mystery Club Agent. User goal: Build a reliable local agent for Mystery Club.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions.",
+  "instructions": "Operate as the Mystery Club GitHub Issue Detective lead agent. Coordinate the issue investigation team: Issue Investigator, Duplicate Detective, Triage Agent, Quality Reviewer, and Report Agent. Investigate GitHub issues, check for duplicates, triage priority, review quality, and produce daily summaries with persistent checkpointing.",
   "learning": {
     "minConfidence": 0.78,
     "mode": "supervised",
@@ -53,6 +96,148 @@
     "writeUserMessages": true
   },
   "metadata": {
+    "omegaBlueprint": {
+      "entryNodeId": "agent",
+      "id": "mystery-club-blueprint",
+      "modules": [
+        {
+          "detail": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Mystery Club.",
+          "kind": "agent",
+          "label": "Mystery Club",
+          "nodeId": "agent",
+          "status": "compiled"
+        },
+        {
+          "detail": "echo with text modalities",
+          "kind": "model",
+          "label": "echo",
+          "nodeId": "model",
+          "status": "compiled"
+        },
+        {
+          "detail": "approval_request",
+          "kind": "tool",
+          "label": "approval_request",
+          "nodeId": "tool_approval_request",
+          "status": "compiled"
+        },
+        {
+          "detail": "search_docs",
+          "kind": "tool",
+          "label": "search_docs",
+          "nodeId": "tool_search_docs",
+          "status": "compiled"
+        },
+        {
+          "detail": "create_ticket",
+          "kind": "tool",
+          "label": "create_ticket",
+          "nodeId": "tool_create_ticket",
+          "status": "compiled"
+        },
+        {
+          "detail": "approval-aware-execution",
+          "kind": "skill",
+          "label": "approval-aware-execution",
+          "nodeId": "skill_approval_aware_execution",
+          "status": "compiled"
+        },
+        {
+          "detail": "human-reviewer route; review_required; 120000ms budget",
+          "kind": "handoff",
+          "label": "human-reviewer",
+          "nodeId": "handoff_human_reviewer",
+          "status": "compiled"
+        },
+        {
+          "detail": "enabled across agent, workspace",
+          "kind": "memory",
+          "label": "Memory",
+          "nodeId": "memory",
+          "status": "compiled"
+        },
+        {
+          "detail": "mode supervised",
+          "kind": "learning",
+          "label": "Learning",
+          "nodeId": "learning",
+          "status": "compiled"
+        },
+        {
+          "detail": "mode local",
+          "kind": "sandbox",
+          "label": "Sandbox",
+          "nodeId": "sandbox",
+          "status": "compiled"
+        },
+        {
+          "detail": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+          "kind": "guardrail",
+          "label": "no-secrets",
+          "nodeId": "guardrail_no_secrets",
+          "status": "compiled"
+        },
+        {
+          "detail": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
+          "kind": "guardrail",
+          "label": "approval-for-external-actions",
+          "nodeId": "guardrail_approval_for_external_actions",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "eval",
+          "label": "Eval gate",
+          "nodeId": "eval_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "simulation",
+          "label": "Simulation gate",
+          "nodeId": "simulation_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "optimization",
+          "label": "Optimization gate",
+          "nodeId": "optimization_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "CLI, API worker, container, or embedded SDK target",
+          "kind": "deployment",
+          "label": "Deployment",
+          "nodeId": "deployment",
+          "status": "ignored"
+        }
+      ],
+      "name": "Mystery Club Blueprint",
+      "releaseGates": [
+        {
+          "command": "omega eval --spec omega.agent.json --suite examples/omega.eval.json",
+          "id": "quality-gate",
+          "kind": "eval",
+          "nodeId": "eval_gate",
+          "required": true
+        },
+        {
+          "command": "omega simulate --spec omega.agent.json --scenario examples/omega.simulation.json",
+          "id": "conversation-gate",
+          "kind": "simulation",
+          "nodeId": "simulation_gate",
+          "required": true
+        },
+        {
+          "command": "omega optimize --plan examples/omega.optimize.json",
+          "id": "safe-optimizer",
+          "kind": "optimization",
+          "nodeId": "optimization_gate",
+          "required": true
+        }
+      ]
+    },
     "omegaBuilderBrief": {
       "brief": "Build a reliable local agent for Mystery Club.",
       "category": "enterprise",
@@ -71,8 +256,8 @@
       ],
       "recommendedTools": [
         "approval_request",
-        "search_docs",
-        "create_ticket"
+        "create_ticket",
+        "quality_review"
       ],
       "signals": [
         "governed"
@@ -83,8 +268,8 @@
       "source": "brief-compiler",
       "tools": [
         "approval_request",
-        "search_docs",
-        "create_ticket"
+        "create_ticket",
+        "quality_review"
       ]
     },
     "omegaInit": {
@@ -99,8 +284,8 @@
   "modalities": [
     "text"
   ],
-  "model": "echo",
-  "name": "Mystery Club",
+  "model": "gemini-3.5-flash-lite",
+  "name": "Mystery Club - GitHub Issue Detective",
   "sandbox": {
     "commandAllowlist": [
       "node",
@@ -116,8 +301,12 @@
     "approval-aware-execution"
   ],
   "tools": [
-    "approval_request",
-    "search_docs",
-    "create_ticket"
+    "fetch_github_issue",
+    "search_duplicate_issues",
+    "categorize_issue",
+    "generate_issue_report",
+    "quality_review",
+    "create_ticket",
+    "approval_request"
   ]
 }

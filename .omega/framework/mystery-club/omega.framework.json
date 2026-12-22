@@ -1,8 +1,9 @@
 {
+  "description": "Approval-aware GitHub issue investigation and triage",
   "files": [
     {
       "artifactId": "agent_spec_mystery-club-json",
-      "fingerprint": "fnv1a64:4dffdc707a9be381",
+      "fingerprint": "fnv1a64:79b593d336a3275e",
       "id": "mystery-club",
       "kind": "agent_spec",
       "metadata": {
@@ -15,11 +16,96 @@
         }
       },
       "path": ".omega/framework/mystery-club/agents/mystery-club.json",
-      "uri": "omega://framework/mystery-club-framework/agents/mystery-club.json"
+      "uri": "omega://framework/mystery-club/agents/mystery-club.json"
+    },
+    {
+      "artifactId": "agent_spec_issue-investigator-json",
+      "fingerprint": "fnv1a64:13f10b0f713789ef",
+      "id": "issue-investigator",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "issue-investigator",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/agents/issue-investigator.json",
+      "uri": "omega://framework/mystery-club/agents/issue-investigator.json"
+    },
+    {
+      "artifactId": "agent_spec_duplicate-detective-json",
+      "fingerprint": "fnv1a64:5e2ef876832ea88e",
+      "id": "duplicate-detective",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "duplicate-detective",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/agents/duplicate-detective.json",
+      "uri": "omega://framework/mystery-club/agents/duplicate-detective.json"
+    },
+    {
+      "artifactId": "agent_spec_triage-agent-json",
+      "fingerprint": "fnv1a64:8010e1e4d7db2646",
+      "id": "triage-agent",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "triage-agent",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/agents/triage-agent.json",
+      "uri": "omega://framework/mystery-club/agents/triage-agent.json"
+    },
+    {
+      "artifactId": "agent_spec_quality-reviewer-json",
+      "fingerprint": "fnv1a64:7a3a11ebe3f8f92f",
+      "id": "quality-reviewer",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "quality-reviewer",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/agents/quality-reviewer.json",
+      "uri": "omega://framework/mystery-club/agents/quality-reviewer.json"
+    },
+    {
+      "artifactId": "agent_spec_report-agent-json",
+      "fingerprint": "fnv1a64:446718cc3227707c",
+      "id": "report-agent",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "report-agent",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/agents/report-agent.json",
+      "uri": "omega://framework/mystery-club/agents/report-agent.json"
     },
     {
       "artifactId": "workflow_mystery-club-workflow-json",
-      "fingerprint": "fnv1a64:35b0e8e1eb329f92",
+      "fingerprint": "fnv1a64:d450783583ceb061",
       "id": "mystery-club-workflow",
       "kind": "workflow",
       "metadata": {
@@ -32,91 +118,260 @@
         }
       },
       "path": ".omega/framework/mystery-club/workflows/mystery-club-workflow.json",
-      "uri": "omega://framework/mystery-club-framework/workflows/mystery-club-workflow.json"
+      "uri": "omega://framework/mystery-club/workflows/mystery-club-workflow.json"
     },
     {
-      "artifactId": "eval_mystery-club-framework-mystery-club-agent-eval-json",
-      "fingerprint": "fnv1a64:d5632355c41c45ab",
-      "id": "mystery-club-framework-mystery-club-agent-eval",
+      "artifactId": "eval_mystery-club-mystery-club-agent-eval-json",
+      "fingerprint": "fnv1a64:9178446441e6c83c",
+      "id": "mystery-club-mystery-club-agent-eval",
       "kind": "eval_suite",
       "metadata": {
         "omega": {
           "framework": {
             "contentType": "application/json",
-            "id": "mystery-club-framework-mystery-club-agent-eval",
+            "id": "mystery-club-mystery-club-agent-eval",
             "kind": "eval_suite"
           }
         }
       },
-      "path": ".omega/framework/mystery-club/evals/mystery-club-framework-mystery-club-agent-eval.json",
-      "uri": "omega://framework/mystery-club-framework/evals/mystery-club-framework-mystery-club-agent-eval.json"
+      "path": ".omega/framework/mystery-club/evals/mystery-club-mystery-club-agent-eval.json",
+      "uri": "omega://framework/mystery-club/evals/mystery-club-mystery-club-agent-eval.json"
     },
     {
-      "artifactId": "eval_mystery-club-framework-mystery-club-workflow-workflow-eval-json",
-      "fingerprint": "fnv1a64:f2db1248e8625561",
-      "id": "mystery-club-framework-mystery-club-workflow-workflow-eval",
+      "artifactId": "eval_mystery-club-issue-investigator-agent-eval-json",
+      "fingerprint": "fnv1a64:f7b2f485082a540c",
+      "id": "mystery-club-issue-investigator-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-issue-investigator-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/evals/mystery-club-issue-investigator-agent-eval.json",
+      "uri": "omega://framework/mystery-club/evals/mystery-club-issue-investigator-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_mystery-club-duplicate-detective-agent-eval-json",
+      "fingerprint": "fnv1a64:19e8bc2f744f2b56",
+      "id": "mystery-club-duplicate-detective-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-duplicate-detective-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/evals/mystery-club-duplicate-detective-agent-eval.json",
+      "uri": "omega://framework/mystery-club/evals/mystery-club-duplicate-detective-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_mystery-club-triage-agent-agent-eval-json",
+      "fingerprint": "fnv1a64:4e1e50bed57c60d0",
+      "id": "mystery-club-triage-agent-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-triage-agent-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/evals/mystery-club-triage-agent-agent-eval.json",
+      "uri": "omega://framework/mystery-club/evals/mystery-club-triage-agent-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_mystery-club-quality-reviewer-agent-eval-json",
+      "fingerprint": "fnv1a64:ed2651ac1d629e8c",
+      "id": "mystery-club-quality-reviewer-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-quality-reviewer-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/evals/mystery-club-quality-reviewer-agent-eval.json",
+      "uri": "omega://framework/mystery-club/evals/mystery-club-quality-reviewer-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_mystery-club-report-agent-agent-eval-json",
+      "fingerprint": "fnv1a64:36d971be8ac8e4f0",
+      "id": "mystery-club-report-agent-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-report-agent-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/evals/mystery-club-report-agent-agent-eval.json",
+      "uri": "omega://framework/mystery-club/evals/mystery-club-report-agent-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_mystery-club-mystery-club-workflow-workflow-eval-json",
+      "fingerprint": "fnv1a64:77dd724bed425bec",
+      "id": "mystery-club-mystery-club-workflow-workflow-eval",
       "kind": "workflow_eval_suite",
       "metadata": {
         "omega": {
           "framework": {
             "contentType": "application/json",
-            "id": "mystery-club-framework-mystery-club-workflow-workflow-eval",
+            "id": "mystery-club-mystery-club-workflow-workflow-eval",
             "kind": "workflow_eval_suite"
           }
         }
       },
-      "path": ".omega/framework/mystery-club/workflow-evals/mystery-club-framework-mystery-club-workflow-workflow-eval.json",
-      "uri": "omega://framework/mystery-club-framework/workflow-evals/mystery-club-framework-mystery-club-workflow-workflow-eval.json"
+      "path": ".omega/framework/mystery-club/workflow-evals/mystery-club-mystery-club-workflow-workflow-eval.json",
+      "uri": "omega://framework/mystery-club/workflow-evals/mystery-club-mystery-club-workflow-workflow-eval.json"
     },
     {
-      "artifactId": "custom_mystery-club-framework-mystery-club-agent-optimization-json",
-      "fingerprint": "fnv1a64:467f1c06adb03535",
-      "id": "mystery-club-framework-mystery-club-agent-optimization",
+      "artifactId": "custom_mystery-club-mystery-club-agent-optimization-json",
+      "fingerprint": "fnv1a64:33dbb2643dffcde1",
+      "id": "mystery-club-mystery-club-agent-optimization",
       "kind": "agent_optimization_plan",
       "metadata": {
         "omega": {
           "framework": {
             "contentType": "application/json",
-            "id": "mystery-club-framework-mystery-club-agent-optimization",
+            "id": "mystery-club-mystery-club-agent-optimization",
             "kind": "agent_optimization_plan"
           }
         }
       },
-      "path": ".omega/framework/mystery-club/optimizations/mystery-club-framework-mystery-club-agent-optimization.json",
-      "uri": "omega://framework/mystery-club-framework/optimizations/mystery-club-framework-mystery-club-agent-optimization.json"
+      "path": ".omega/framework/mystery-club/optimizations/mystery-club-mystery-club-agent-optimization.json",
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-mystery-club-agent-optimization.json"
     },
     {
-      "artifactId": "custom_mystery-club-framework-mystery-club-workflow-workflow-optimization-json",
-      "fingerprint": "fnv1a64:195101bb682810d0",
-      "id": "mystery-club-framework-mystery-club-workflow-workflow-optimization",
+      "artifactId": "custom_mystery-club-issue-investigator-agent-optimization-json",
+      "fingerprint": "fnv1a64:8925ae07bb8346d7",
+      "id": "mystery-club-issue-investigator-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-issue-investigator-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/optimizations/mystery-club-issue-investigator-agent-optimization.json",
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-issue-investigator-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_mystery-club-duplicate-detective-agent-optimization-json",
+      "fingerprint": "fnv1a64:d6f9c9e07ec79a1b",
+      "id": "mystery-club-duplicate-detective-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-duplicate-detective-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/optimizations/mystery-club-duplicate-detective-agent-optimization.json",
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-duplicate-detective-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_mystery-club-triage-agent-agent-optimization-json",
+      "fingerprint": "fnv1a64:c915be0abad1c38d",
+      "id": "mystery-club-triage-agent-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-triage-agent-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/optimizations/mystery-club-triage-agent-agent-optimization.json",
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-triage-agent-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_mystery-club-quality-reviewer-agent-optimization-json",
+      "fingerprint": "fnv1a64:5bcb74260f93867f",
+      "id": "mystery-club-quality-reviewer-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-quality-reviewer-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/optimizations/mystery-club-quality-reviewer-agent-optimization.json",
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-quality-reviewer-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_mystery-club-report-agent-agent-optimization-json",
+      "fingerprint": "fnv1a64:5c702049686524ad",
+      "id": "mystery-club-report-agent-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "mystery-club-report-agent-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/mystery-club/optimizations/mystery-club-report-agent-agent-optimization.json",
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-report-agent-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_mystery-club-mystery-club-workflow-workflow-optimization-json",
+      "fingerprint": "fnv1a64:51a5a51c524537a0",
+      "id": "mystery-club-mystery-club-workflow-workflow-optimization",
       "kind": "workflow_optimization_plan",
       "metadata": {
         "omega": {
           "framework": {
             "contentType": "application/json",
-            "id": "mystery-club-framework-mystery-club-workflow-workflow-optimization",
+            "id": "mystery-club-mystery-club-workflow-workflow-optimization",
             "kind": "workflow_optimization_plan"
           }
         }
       },
-      "path": ".omega/framework/mystery-club/optimizations/mystery-club-framework-mystery-club-workflow-workflow-optimization.json",
-      "uri": "omega://framework/mystery-club-framework/optimizations/mystery-club-framework-mystery-club-workflow-workflow-optimization.json"
+      "path": ".omega/framework/mystery-club/optimizations/mystery-club-mystery-club-workflow-workflow-optimization.json",
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-mystery-club-workflow-workflow-optimization.json"
     }
   ],
-  "id": "mystery-club-framework",
+  "id": "mystery-club",
   "metadata": {
-    "category": "enterprise",
     "omega": {
       "framework": {
-        "agents": 1,
-        "bundleId": "mystery-club-framework",
-        "evalSuites": 1,
-        "files": 6,
+        "agents": 6,
+        "bundleId": "mystery-club",
+        "evalSuites": 6,
+        "files": 21,
         "manifest": "omega.framework",
-        "optimizationPlans": 2,
-        "releaseArtifacts": 6,
+        "optimizationPlans": 7,
+        "releaseArtifacts": 21,
         "releaseCommandPlan": {
-          "bundleId": "mystery-club-framework",
+          "bundleId": "mystery-club",
           "command": "omega",
           "commands": [
             {
@@ -127,16 +382,16 @@
                 ".omega/framework/mystery-club/omega.framework.json",
                 "--json"
               ],
-              "id": "mystery-club-framework-framework-check",
+              "id": "mystery-club-framework-check",
               "label": "Check framework bundle",
               "metadata": {
-                "bundleId": "mystery-club-framework",
+                "bundleId": "mystery-club",
                 "kind": "framework_check"
               },
               "produces": [
-                ".omega/framework/mystery-club-framework.framework-check.json"
+                ".omega/framework/mystery-club.framework-check.json"
               ],
-              "stdoutPath": ".omega/framework/mystery-club-framework.framework-check.json"
+              "stdoutPath": ".omega/framework/mystery-club.framework-check.json"
             },
             {
               "args": [
@@ -145,25 +400,160 @@
                 "--spec",
                 ".omega/framework/mystery-club/agents/mystery-club.json",
                 "--suite",
-                ".omega/framework/mystery-club/evals/mystery-club-framework-mystery-club-agent-eval.json",
+                ".omega/framework/mystery-club/evals/mystery-club-mystery-club-agent-eval.json",
                 "--json"
               ],
               "consumes": [
                 ".omega/framework/mystery-club/agents/mystery-club.json",
-                ".omega/framework/mystery-club/evals/mystery-club-framework-mystery-club-agent-eval.json"
+                ".omega/framework/mystery-club/evals/mystery-club-mystery-club-agent-eval.json"
               ],
-              "id": "mystery-club-framework-mystery-club-agent-eval-eval",
-              "label": "Run agent eval mystery-club-framework-mystery-club-agent-eval",
+              "id": "mystery-club-mystery-club-agent-eval-eval",
+              "label": "Run agent eval mystery-club-mystery-club-agent-eval",
               "metadata": {
                 "agentId": "mystery-club",
-                "bundleId": "mystery-club-framework",
-                "evalSuiteId": "mystery-club-framework-mystery-club-agent-eval",
+                "bundleId": "mystery-club",
+                "evalSuiteId": "mystery-club-mystery-club-agent-eval",
                 "kind": "agent_eval"
               },
               "produces": [
-                ".omega/framework/mystery-club-framework-mystery-club-agent-eval.eval.json"
+                ".omega/framework/mystery-club-mystery-club-agent-eval.eval.json"
               ],
-              "stdoutPath": ".omega/framework/mystery-club-framework-mystery-club-agent-eval.eval.json"
+              "stdoutPath": ".omega/framework/mystery-club-mystery-club-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/mystery-club/agents/issue-investigator.json",
+                "--suite",
+                ".omega/framework/mystery-club/evals/mystery-club-issue-investigator-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/issue-investigator.json",
+                ".omega/framework/mystery-club/evals/mystery-club-issue-investigator-agent-eval.json"
+              ],
+              "id": "mystery-club-issue-investigator-agent-eval-eval",
+              "label": "Run agent eval mystery-club-issue-investigator-agent-eval",
+              "metadata": {
+                "agentId": "issue-investigator",
+                "bundleId": "mystery-club",
+                "evalSuiteId": "mystery-club-issue-investigator-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-issue-investigator-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-issue-investigator-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/mystery-club/agents/duplicate-detective.json",
+                "--suite",
+                ".omega/framework/mystery-club/evals/mystery-club-duplicate-detective-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/duplicate-detective.json",
+                ".omega/framework/mystery-club/evals/mystery-club-duplicate-detective-agent-eval.json"
+              ],
+              "id": "mystery-club-duplicate-detective-agent-eval-eval",
+              "label": "Run agent eval mystery-club-duplicate-detective-agent-eval",
+              "metadata": {
+                "agentId": "duplicate-detective",
+                "bundleId": "mystery-club",
+                "evalSuiteId": "mystery-club-duplicate-detective-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-duplicate-detective-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-duplicate-detective-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/mystery-club/agents/triage-agent.json",
+                "--suite",
+                ".omega/framework/mystery-club/evals/mystery-club-triage-agent-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/triage-agent.json",
+                ".omega/framework/mystery-club/evals/mystery-club-triage-agent-agent-eval.json"
+              ],
+              "id": "mystery-club-triage-agent-agent-eval-eval",
+              "label": "Run agent eval mystery-club-triage-agent-agent-eval",
+              "metadata": {
+                "agentId": "triage-agent",
+                "bundleId": "mystery-club",
+                "evalSuiteId": "mystery-club-triage-agent-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-triage-agent-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-triage-agent-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/mystery-club/agents/quality-reviewer.json",
+                "--suite",
+                ".omega/framework/mystery-club/evals/mystery-club-quality-reviewer-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/quality-reviewer.json",
+                ".omega/framework/mystery-club/evals/mystery-club-quality-reviewer-agent-eval.json"
+              ],
+              "id": "mystery-club-quality-reviewer-agent-eval-eval",
+              "label": "Run agent eval mystery-club-quality-reviewer-agent-eval",
+              "metadata": {
+                "agentId": "quality-reviewer",
+                "bundleId": "mystery-club",
+                "evalSuiteId": "mystery-club-quality-reviewer-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-quality-reviewer-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-quality-reviewer-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/mystery-club/agents/report-agent.json",
+                "--suite",
+                ".omega/framework/mystery-club/evals/mystery-club-report-agent-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/report-agent.json",
+                ".omega/framework/mystery-club/evals/mystery-club-report-agent-agent-eval.json"
+              ],
+              "id": "mystery-club-report-agent-agent-eval-eval",
+              "label": "Run agent eval mystery-club-report-agent-agent-eval",
+              "metadata": {
+                "agentId": "report-agent",
+                "bundleId": "mystery-club",
+                "evalSuiteId": "mystery-club-report-agent-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-report-agent-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-report-agent-agent-eval.eval.json"
             },
             {
               "args": [
@@ -172,48 +562,163 @@
                 "eval",
                 ".omega/framework/mystery-club/workflows/mystery-club-workflow.json",
                 "--suite",
-                ".omega/framework/mystery-club/workflow-evals/mystery-club-framework-mystery-club-workflow-workflow-eval.json",
+                ".omega/framework/mystery-club/workflow-evals/mystery-club-mystery-club-workflow-workflow-eval.json",
                 "--json"
               ],
               "consumes": [
                 ".omega/framework/mystery-club/workflows/mystery-club-workflow.json",
-                ".omega/framework/mystery-club/workflow-evals/mystery-club-framework-mystery-club-workflow-workflow-eval.json"
+                ".omega/framework/mystery-club/workflow-evals/mystery-club-mystery-club-workflow-workflow-eval.json"
               ],
-              "id": "mystery-club-framework-mystery-club-workflow-workflow-eval-workflow-eval",
-              "label": "Run workflow eval mystery-club-framework-mystery-club-workflow-workflow-eval",
+              "id": "mystery-club-mystery-club-workflow-workflow-eval-workflow-eval",
+              "label": "Run workflow eval mystery-club-mystery-club-workflow-workflow-eval",
               "metadata": {
-                "bundleId": "mystery-club-framework",
-                "evalSuiteId": "mystery-club-framework-mystery-club-workflow-workflow-eval",
+                "bundleId": "mystery-club",
+                "evalSuiteId": "mystery-club-mystery-club-workflow-workflow-eval",
                 "kind": "workflow_eval",
                 "workflowId": "mystery-club-workflow"
               },
               "produces": [
-                ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-eval.workflow-eval.json"
+                ".omega/framework/mystery-club-mystery-club-workflow-workflow-eval.workflow-eval.json"
               ],
-              "stdoutPath": ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-eval.workflow-eval.json"
+              "stdoutPath": ".omega/framework/mystery-club-mystery-club-workflow-workflow-eval.workflow-eval.json"
             },
             {
               "args": [
                 "omega",
                 "optimize",
                 "--plan",
-                ".omega/framework/mystery-club/optimizations/mystery-club-framework-mystery-club-agent-optimization.json",
+                ".omega/framework/mystery-club/optimizations/mystery-club-mystery-club-agent-optimization.json",
                 "--json"
               ],
               "consumes": [
-                ".omega/framework/mystery-club/optimizations/mystery-club-framework-mystery-club-agent-optimization.json"
+                ".omega/framework/mystery-club/optimizations/mystery-club-mystery-club-agent-optimization.json"
               ],
-              "id": "mystery-club-framework-mystery-club-agent-optimization-optimization",
-              "label": "Run agent optimization mystery-club-framework-mystery-club-agent-optimization",
+              "id": "mystery-club-mystery-club-agent-optimization-optimization",
+              "label": "Run agent optimization mystery-club-mystery-club-agent-optimization",
               "metadata": {
-                "bundleId": "mystery-club-framework",
+                "bundleId": "mystery-club",
                 "kind": "agent_optimization",
-                "optimizationPlanId": "mystery-club-framework-mystery-club-agent-optimization"
+                "optimizationPlanId": "mystery-club-mystery-club-agent-optimization"
               },
               "produces": [
-                ".omega/framework/mystery-club-framework-mystery-club-agent-optimization.optimization.json"
+                ".omega/framework/mystery-club-mystery-club-agent-optimization.optimization.json"
               ],
-              "stdoutPath": ".omega/framework/mystery-club-framework-mystery-club-agent-optimization.optimization.json"
+              "stdoutPath": ".omega/framework/mystery-club-mystery-club-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/mystery-club/optimizations/mystery-club-issue-investigator-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/optimizations/mystery-club-issue-investigator-agent-optimization.json"
+              ],
+              "id": "mystery-club-issue-investigator-agent-optimization-optimization",
+              "label": "Run agent optimization mystery-club-issue-investigator-agent-optimization",
+              "metadata": {
+                "bundleId": "mystery-club",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "mystery-club-issue-investigator-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-issue-investigator-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-issue-investigator-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/mystery-club/optimizations/mystery-club-duplicate-detective-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/optimizations/mystery-club-duplicate-detective-agent-optimization.json"
+              ],
+              "id": "mystery-club-duplicate-detective-agent-optimization-optimization",
+              "label": "Run agent optimization mystery-club-duplicate-detective-agent-optimization",
+              "metadata": {
+                "bundleId": "mystery-club",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "mystery-club-duplicate-detective-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-duplicate-detective-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-duplicate-detective-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/mystery-club/optimizations/mystery-club-triage-agent-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/optimizations/mystery-club-triage-agent-agent-optimization.json"
+              ],
+              "id": "mystery-club-triage-agent-agent-optimization-optimization",
+              "label": "Run agent optimization mystery-club-triage-agent-agent-optimization",
+              "metadata": {
+                "bundleId": "mystery-club",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "mystery-club-triage-agent-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-triage-agent-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-triage-agent-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/mystery-club/optimizations/mystery-club-quality-reviewer-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/optimizations/mystery-club-quality-reviewer-agent-optimization.json"
+              ],
+              "id": "mystery-club-quality-reviewer-agent-optimization-optimization",
+              "label": "Run agent optimization mystery-club-quality-reviewer-agent-optimization",
+              "metadata": {
+                "bundleId": "mystery-club",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "mystery-club-quality-reviewer-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-quality-reviewer-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-quality-reviewer-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/mystery-club/optimizations/mystery-club-report-agent-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/optimizations/mystery-club-report-agent-agent-optimization.json"
+              ],
+              "id": "mystery-club-report-agent-agent-optimization-optimization",
+              "label": "Run agent optimization mystery-club-report-agent-agent-optimization",
+              "metadata": {
+                "bundleId": "mystery-club",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "mystery-club-report-agent-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-report-agent-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-report-agent-agent-optimization.optimization.json"
             },
             {
               "args": [
@@ -221,23 +726,23 @@
                 "workflow",
                 "optimize",
                 "--plan",
-                ".omega/framework/mystery-club/optimizations/mystery-club-framework-mystery-club-workflow-workflow-optimization.json",
+                ".omega/framework/mystery-club/optimizations/mystery-club-mystery-club-workflow-workflow-optimization.json",
                 "--json"
               ],
               "consumes": [
-                ".omega/framework/mystery-club/optimizations/mystery-club-framework-mystery-club-workflow-workflow-optimization.json"
+                ".omega/framework/mystery-club/optimizations/mystery-club-mystery-club-workflow-workflow-optimization.json"
               ],
-              "id": "mystery-club-framework-mystery-club-workflow-workflow-optimization-optimization",
-              "label": "Run workflow optimization mystery-club-framework-mystery-club-workflow-workflow-optimization",
+              "id": "mystery-club-mystery-club-workflow-workflow-optimization-optimization",
+              "label": "Run workflow optimization mystery-club-mystery-club-workflow-workflow-optimization",
               "metadata": {
-                "bundleId": "mystery-club-framework",
+                "bundleId": "mystery-club",
                 "kind": "workflow_optimization",
-                "optimizationPlanId": "mystery-club-framework-mystery-club-workflow-workflow-optimization"
+                "optimizationPlanId": "mystery-club-mystery-club-workflow-workflow-optimization"
               },
               "produces": [
-                ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-optimization.workflow-optimization.json"
+                ".omega/framework/mystery-club-mystery-club-workflow-workflow-optimization.workflow-optimization.json"
               ],
-              "stdoutPath": ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-optimization.workflow-optimization.json"
+              "stdoutPath": ".omega/framework/mystery-club-mystery-club-workflow-workflow-optimization.workflow-optimization.json"
             },
             {
               "args": [
@@ -251,31 +756,31 @@
                 "--policy",
                 "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
                 "--framework-check-result",
-                ".omega/framework/mystery-club-framework.framework-check.json",
+                ".omega/framework/mystery-club.framework-check.json",
                 "--eval-result",
-                ".omega/framework/mystery-club-framework-mystery-club-agent-eval.eval.json",
+                ".omega/framework/mystery-club-mystery-club-agent-eval.eval.json",
                 "--optimization-result",
-                ".omega/framework/mystery-club-framework-mystery-club-agent-optimization.optimization.json",
+                ".omega/framework/mystery-club-mystery-club-agent-optimization.optimization.json",
                 "--json"
               ],
               "consumes": [
                 ".omega/framework/mystery-club/agents/mystery-club.json",
-                ".omega/framework/mystery-club-framework.framework-check.json",
-                ".omega/framework/mystery-club-framework-mystery-club-agent-eval.eval.json",
-                ".omega/framework/mystery-club-framework-mystery-club-agent-optimization.optimization.json"
+                ".omega/framework/mystery-club.framework-check.json",
+                ".omega/framework/mystery-club-mystery-club-agent-eval.eval.json",
+                ".omega/framework/mystery-club-mystery-club-agent-optimization.optimization.json"
               ],
-              "id": "mystery-club-framework-mystery-club-agent-optimization-release",
+              "id": "mystery-club-mystery-club-agent-optimization-release",
               "label": "Create governed agent release mystery-club",
               "metadata": {
                 "agentId": "mystery-club",
-                "bundleId": "mystery-club-framework",
+                "bundleId": "mystery-club",
                 "kind": "agent_release",
-                "optimizationPlanId": "mystery-club-framework-mystery-club-agent-optimization"
+                "optimizationPlanId": "mystery-club-mystery-club-agent-optimization"
               },
               "produces": [
-                ".omega/framework/mystery-club-framework-mystery-club-agent-optimization.release.json"
+                ".omega/framework/mystery-club-mystery-club-agent-optimization.release.json"
               ],
-              "stdoutPath": ".omega/framework/mystery-club-framework-mystery-club-agent-optimization.release.json"
+              "stdoutPath": ".omega/framework/mystery-club-mystery-club-agent-optimization.release.json"
             },
             {
               "args": [
@@ -283,43 +788,233 @@
                 "release",
                 "create",
                 "--spec",
-                ".omega/framework/mystery-club/agents/mystery-club.json",
+                ".omega/framework/mystery-club/agents/issue-investigator.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/mystery-club.framework-check.json",
+                "--eval-result",
+                ".omega/framework/mystery-club-issue-investigator-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/mystery-club-issue-investigator-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/issue-investigator.json",
+                ".omega/framework/mystery-club.framework-check.json",
+                ".omega/framework/mystery-club-issue-investigator-agent-eval.eval.json",
+                ".omega/framework/mystery-club-issue-investigator-agent-optimization.optimization.json"
+              ],
+              "id": "mystery-club-issue-investigator-agent-optimization-release",
+              "label": "Create governed agent release issue-investigator",
+              "metadata": {
+                "agentId": "issue-investigator",
+                "bundleId": "mystery-club",
+                "kind": "agent_release",
+                "optimizationPlanId": "mystery-club-issue-investigator-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-issue-investigator-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-issue-investigator-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/mystery-club/agents/duplicate-detective.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/mystery-club.framework-check.json",
+                "--eval-result",
+                ".omega/framework/mystery-club-duplicate-detective-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/mystery-club-duplicate-detective-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/duplicate-detective.json",
+                ".omega/framework/mystery-club.framework-check.json",
+                ".omega/framework/mystery-club-duplicate-detective-agent-eval.eval.json",
+                ".omega/framework/mystery-club-duplicate-detective-agent-optimization.optimization.json"
+              ],
+              "id": "mystery-club-duplicate-detective-agent-optimization-release",
+              "label": "Create governed agent release duplicate-detective",
+              "metadata": {
+                "agentId": "duplicate-detective",
+                "bundleId": "mystery-club",
+                "kind": "agent_release",
+                "optimizationPlanId": "mystery-club-duplicate-detective-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-duplicate-detective-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-duplicate-detective-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/mystery-club/agents/triage-agent.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/mystery-club.framework-check.json",
+                "--eval-result",
+                ".omega/framework/mystery-club-triage-agent-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/mystery-club-triage-agent-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/triage-agent.json",
+                ".omega/framework/mystery-club.framework-check.json",
+                ".omega/framework/mystery-club-triage-agent-agent-eval.eval.json",
+                ".omega/framework/mystery-club-triage-agent-agent-optimization.optimization.json"
+              ],
+              "id": "mystery-club-triage-agent-agent-optimization-release",
+              "label": "Create governed agent release triage-agent",
+              "metadata": {
+                "agentId": "triage-agent",
+                "bundleId": "mystery-club",
+                "kind": "agent_release",
+                "optimizationPlanId": "mystery-club-triage-agent-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-triage-agent-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-triage-agent-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/mystery-club/agents/quality-reviewer.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/mystery-club.framework-check.json",
+                "--eval-result",
+                ".omega/framework/mystery-club-quality-reviewer-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/mystery-club-quality-reviewer-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/quality-reviewer.json",
+                ".omega/framework/mystery-club.framework-check.json",
+                ".omega/framework/mystery-club-quality-reviewer-agent-eval.eval.json",
+                ".omega/framework/mystery-club-quality-reviewer-agent-optimization.optimization.json"
+              ],
+              "id": "mystery-club-quality-reviewer-agent-optimization-release",
+              "label": "Create governed agent release quality-reviewer",
+              "metadata": {
+                "agentId": "quality-reviewer",
+                "bundleId": "mystery-club",
+                "kind": "agent_release",
+                "optimizationPlanId": "mystery-club-quality-reviewer-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-quality-reviewer-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-quality-reviewer-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/mystery-club/agents/report-agent.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/mystery-club.framework-check.json",
+                "--eval-result",
+                ".omega/framework/mystery-club-report-agent-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/mystery-club-report-agent-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/mystery-club/agents/report-agent.json",
+                ".omega/framework/mystery-club.framework-check.json",
+                ".omega/framework/mystery-club-report-agent-agent-eval.eval.json",
+                ".omega/framework/mystery-club-report-agent-agent-optimization.optimization.json"
+              ],
+              "id": "mystery-club-report-agent-agent-optimization-release",
+              "label": "Create governed agent release report-agent",
+              "metadata": {
+                "agentId": "report-agent",
+                "bundleId": "mystery-club",
+                "kind": "agent_release",
+                "optimizationPlanId": "mystery-club-report-agent-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/mystery-club-report-agent-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/mystery-club-report-agent-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/mystery-club/agents/issue-investigator.json",
                 "--store",
                 ".omega/releases.json",
                 "--policy",
                 "{\"id\":\"framework-workflow-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireWorkflowEvalPass\":true,\"requireWorkflowOptimizationEvidence\":true,\"requireWorkflowCommunicationProfileEvidence\":false,\"requireWorkflowCommunicationPolicyEvidence\":false,\"requireManualApproval\":false,\"allowWarnings\":false}",
                 "--framework-check-result",
-                ".omega/framework/mystery-club-framework.framework-check.json",
+                ".omega/framework/mystery-club.framework-check.json",
                 "--workflow-eval-result",
-                ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-eval.workflow-eval.json",
+                ".omega/framework/mystery-club-mystery-club-workflow-workflow-eval.workflow-eval.json",
                 "--workflow-optimization-result",
-                ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-optimization.workflow-optimization.json",
+                ".omega/framework/mystery-club-mystery-club-workflow-workflow-optimization.workflow-optimization.json",
                 "--json"
               ],
               "consumes": [
-                ".omega/framework/mystery-club/agents/mystery-club.json",
-                ".omega/framework/mystery-club-framework.framework-check.json",
-                ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-eval.workflow-eval.json",
-                ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-optimization.workflow-optimization.json"
+                ".omega/framework/mystery-club/agents/issue-investigator.json",
+                ".omega/framework/mystery-club.framework-check.json",
+                ".omega/framework/mystery-club-mystery-club-workflow-workflow-eval.workflow-eval.json",
+                ".omega/framework/mystery-club-mystery-club-workflow-workflow-optimization.workflow-optimization.json"
               ],
-              "id": "mystery-club-framework-mystery-club-workflow-workflow-optimization-release",
+              "id": "mystery-club-mystery-club-workflow-workflow-optimization-release",
               "label": "Create governed workflow release mystery-club-workflow",
               "metadata": {
-                "agentId": "mystery-club",
+                "agentId": "issue-investigator",
                 "autoWorkflowCommunicationPolicy": false,
-                "bundleId": "mystery-club-framework",
+                "bundleId": "mystery-club",
                 "kind": "workflow_release",
-                "optimizationPlanId": "mystery-club-framework-mystery-club-workflow-workflow-optimization",
+                "optimizationPlanId": "mystery-club-mystery-club-workflow-workflow-optimization",
                 "protocolEvolutionRequired": false,
                 "workflowId": "mystery-club-workflow"
               },
               "produces": [
-                ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-optimization.release.json"
+                ".omega/framework/mystery-club-mystery-club-workflow-workflow-optimization.release.json"
               ],
-              "stdoutPath": ".omega/framework/mystery-club-framework-mystery-club-workflow-workflow-optimization.release.json"
+              "stdoutPath": ".omega/framework/mystery-club-mystery-club-workflow-workflow-optimization.release.json"
             }
           ],
-          "id": "mystery-club-framework-release-command-plan",
+          "id": "mystery-club-release-command-plan",
           "stores": {
             "releaseStore": ".omega/releases.json",
             "workflowCommunicationPolicyStore": ".omega/workflow-communication-policies.json"
@@ -330,108 +1025,344 @@
         "workflows": 1
       }
     },
-    "omegaSchemaArtifactKind": "framework_bundle",
-    "omegaSchemaVersion": "2026-05-25",
-    "signals": [
-      "governed"
+    "source": "omega.framework.bundle",
+    "specPaths": [
+      "omega.agent.json"
     ],
-    "source": "omega.init"
+    "workflowPaths": [
+      "omega.workflow.json"
+    ]
   },
-  "name": "Mystery Club Framework Bundle",
+  "name": "Mystery Club",
   "releaseArtifacts": [
     {
-      "fingerprint": "fnv1a64:4dffdc707a9be381",
+      "fingerprint": "fnv1a64:79b593d336a3275e",
       "id": "agent_spec_mystery-club-json",
       "kind": "agent_spec",
       "metadata": {
         "agentId": "mystery-club",
         "omega": {
           "framework": {
-            "bundleId": "mystery-club-framework",
+            "bundleId": "mystery-club",
             "contentType": "application/json"
           }
         }
       },
-      "uri": "omega://framework/mystery-club-framework/agents/mystery-club.json"
+      "uri": "omega://framework/mystery-club/agents/mystery-club.json"
     },
     {
-      "fingerprint": "fnv1a64:35b0e8e1eb329f92",
+      "fingerprint": "fnv1a64:13f10b0f713789ef",
+      "id": "agent_spec_issue-investigator-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "issue-investigator",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/agents/issue-investigator.json"
+    },
+    {
+      "fingerprint": "fnv1a64:5e2ef876832ea88e",
+      "id": "agent_spec_duplicate-detective-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "duplicate-detective",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/agents/duplicate-detective.json"
+    },
+    {
+      "fingerprint": "fnv1a64:8010e1e4d7db2646",
+      "id": "agent_spec_triage-agent-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "triage-agent",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/agents/triage-agent.json"
+    },
+    {
+      "fingerprint": "fnv1a64:7a3a11ebe3f8f92f",
+      "id": "agent_spec_quality-reviewer-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "quality-reviewer",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/agents/quality-reviewer.json"
+    },
+    {
+      "fingerprint": "fnv1a64:446718cc3227707c",
+      "id": "agent_spec_report-agent-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "report-agent",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/agents/report-agent.json"
+    },
+    {
+      "fingerprint": "fnv1a64:d450783583ceb061",
       "id": "workflow_mystery-club-workflow-json",
       "kind": "workflow",
       "metadata": {
         "omega": {
           "framework": {
-            "bundleId": "mystery-club-framework",
+            "bundleId": "mystery-club",
             "contentType": "application/json"
           }
         },
         "workflowId": "mystery-club-workflow"
       },
-      "uri": "omega://framework/mystery-club-framework/workflows/mystery-club-workflow.json"
+      "uri": "omega://framework/mystery-club/workflows/mystery-club-workflow.json"
     },
     {
-      "fingerprint": "fnv1a64:d5632355c41c45ab",
-      "id": "eval_mystery-club-framework-mystery-club-agent-eval-json",
+      "fingerprint": "fnv1a64:9178446441e6c83c",
+      "id": "eval_mystery-club-mystery-club-agent-eval-json",
       "kind": "eval",
       "metadata": {
-        "evalSuiteId": "mystery-club-framework-mystery-club-agent-eval",
+        "evalSuiteId": "mystery-club-mystery-club-agent-eval",
         "evaluator": "agent",
         "omega": {
           "framework": {
-            "bundleId": "mystery-club-framework",
+            "bundleId": "mystery-club",
             "contentType": "application/json"
           }
         }
       },
-      "uri": "omega://framework/mystery-club-framework/evals/mystery-club-framework-mystery-club-agent-eval.json"
+      "uri": "omega://framework/mystery-club/evals/mystery-club-mystery-club-agent-eval.json"
     },
     {
-      "fingerprint": "fnv1a64:f2db1248e8625561",
-      "id": "eval_mystery-club-framework-mystery-club-workflow-workflow-eval-json",
+      "fingerprint": "fnv1a64:f7b2f485082a540c",
+      "id": "eval_mystery-club-issue-investigator-agent-eval-json",
       "kind": "eval",
       "metadata": {
-        "evalSuiteId": "mystery-club-framework-mystery-club-workflow-workflow-eval",
+        "evalSuiteId": "mystery-club-issue-investigator-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/evals/mystery-club-issue-investigator-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:19e8bc2f744f2b56",
+      "id": "eval_mystery-club-duplicate-detective-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "mystery-club-duplicate-detective-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/evals/mystery-club-duplicate-detective-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:4e1e50bed57c60d0",
+      "id": "eval_mystery-club-triage-agent-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "mystery-club-triage-agent-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/evals/mystery-club-triage-agent-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:ed2651ac1d629e8c",
+      "id": "eval_mystery-club-quality-reviewer-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "mystery-club-quality-reviewer-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/evals/mystery-club-quality-reviewer-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:36d971be8ac8e4f0",
+      "id": "eval_mystery-club-report-agent-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "mystery-club-report-agent-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/mystery-club/evals/mystery-club-report-agent-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:77dd724bed425bec",
+      "id": "eval_mystery-club-mystery-club-workflow-workflow-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "mystery-club-mystery-club-workflow-workflow-eval",
         "evaluator": "workflow",
         "omega": {
           "framework": {
-            "bundleId": "mystery-club-framework",
+            "bundleId": "mystery-club",
             "contentType": "application/json"
           }
         }
       },
-      "uri": "omega://framework/mystery-club-framework/workflow-evals/mystery-club-framework-mystery-club-workflow-workflow-eval.json"
+      "uri": "omega://framework/mystery-club/workflow-evals/mystery-club-mystery-club-workflow-workflow-eval.json"
     },
     {
-      "fingerprint": "fnv1a64:9a666bc0aa3d6460",
-      "id": "custom_mystery-club-framework-mystery-club-agent-optimization-json",
+      "fingerprint": "fnv1a64:d5192d6d5a1f887d",
+      "id": "custom_mystery-club-mystery-club-agent-optimization-json",
       "kind": "custom",
       "metadata": {
         "omega": {
           "framework": {
-            "bundleId": "mystery-club-framework",
+            "bundleId": "mystery-club",
             "contentType": "application/json"
           }
         },
-        "optimizationPlanId": "mystery-club-framework-mystery-club-agent-optimization",
+        "optimizationPlanId": "mystery-club-mystery-club-agent-optimization",
         "optimizer": "agent"
       },
-      "uri": "omega://framework/mystery-club-framework/optimizations/mystery-club-framework-mystery-club-agent-optimization.json"
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-mystery-club-agent-optimization.json"
     },
     {
-      "fingerprint": "fnv1a64:c7ad6912d227d149",
-      "id": "custom_mystery-club-framework-mystery-club-workflow-workflow-optimization-json",
+      "fingerprint": "fnv1a64:5e322472b3bf68aa",
+      "id": "custom_mystery-club-issue-investigator-agent-optimization-json",
       "kind": "custom",
       "metadata": {
         "omega": {
           "framework": {
-            "bundleId": "mystery-club-framework",
+            "bundleId": "mystery-club",
             "contentType": "application/json"
           }
         },
-        "optimizationPlanId": "mystery-club-framework-mystery-club-workflow-workflow-optimization",
+        "optimizationPlanId": "mystery-club-issue-investigator-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-issue-investigator-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:418d40f54aa069a1",
+      "id": "custom_mystery-club-duplicate-detective-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "mystery-club-duplicate-detective-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-duplicate-detective-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:5faad415bbcb3ce7",
+      "id": "custom_mystery-club-triage-agent-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "mystery-club-triage-agent-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-triage-agent-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:803541f219542446",
+      "id": "custom_mystery-club-quality-reviewer-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "mystery-club-quality-reviewer-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-quality-reviewer-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:998705839bd0315d",
+      "id": "custom_mystery-club-report-agent-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "mystery-club-report-agent-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-report-agent-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:3a9b3b2f9d863679",
+      "id": "custom_mystery-club-mystery-club-workflow-workflow-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "mystery-club",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "mystery-club-mystery-club-workflow-workflow-optimization",
         "optimizer": "workflow"
       },
-      "uri": "omega://framework/mystery-club-framework/optimizations/mystery-club-framework-mystery-club-workflow-workflow-optimization.json"
+      "uri": "omega://framework/mystery-club/optimizations/mystery-club-mystery-club-workflow-workflow-optimization.json"
     }
   ]
 }

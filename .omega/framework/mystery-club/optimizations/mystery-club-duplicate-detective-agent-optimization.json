@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "duplicate-detective-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "duplicate-detective",
+            "bundleId": "mystery-club",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/duplicate-detective.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/mystery-club-duplicate-detective-agent-eval.json"
+  ],
+  "id": "mystery-club-duplicate-detective-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "duplicate-detective",
+        "bundleId": "mystery-club",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

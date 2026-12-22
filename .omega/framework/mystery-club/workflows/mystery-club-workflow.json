@@ -1,16 +1,40 @@
 {
-  "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Mystery Club.",
+  "description": "Sequential issue investigation: fetch, duplicate detection, triage, quality review, report generation, then a human approval checkpoint.",
   "edges": [
     {
-      "id": "input-agent",
+      "id": "input-investigator",
       "kind": "next",
       "source": "input",
-      "target": "agent"
+      "target": "investigator"
     },
     {
-      "id": "agent-approval",
+      "id": "investigator-duplicate",
       "kind": "next",
-      "source": "agent",
+      "source": "investigator",
+      "target": "duplicate_detective"
+    },
+    {
+      "id": "duplicate-triage",
+      "kind": "next",
+      "source": "duplicate_detective",
+      "target": "triage"
+    },
+    {
+      "id": "report-quality",
+      "kind": "next",
+      "source": "report",
+      "target": "quality_reviewer"
+    },
+    {
+      "id": "triage-report",
+      "kind": "next",
+      "source": "triage",
+      "target": "report"
+    },
+    {
+      "id": "report-approval",
+      "kind": "next",
+      "source": "quality_reviewer",
       "target": "approval"
     },
     {
@@ -26,177 +50,130 @@
   "id": "mystery-club-workflow",
   "metadata": {
     "agentId": "mystery-club",
-    "briefSignals": [
-      "governed"
-    ],
-    "handoffs": [],
     "modalities": [
       "text"
     ],
     "omegaSchemaArtifactKind": "workflow",
     "omegaSchemaVersion": "2026-05-25",
-    "skills": [],
-    "source": "omega-init",
-    "tools": []
+    "source": "mystery-club-refinement"
   },
-  "name": "Mystery Club Workflow",
+  "name": "Mystery Club - GitHub Issue Detective Workflow",
   "nodes": [
     {
-      "description": "Initial request or multimodal turn.",
+      "description": "Initial GitHub issue investigation request or issue payload.",
       "id": "input",
       "kind": "input",
-      "label": "User input"
+      "label": "User Input"
     },
     {
       "config": {
         "agent": {
-          "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Mystery Club.",
-          "guardrails": [
-            {
-              "builtin": "secrets",
-              "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
-              "id": "no-secrets",
-              "severity": "block"
-            },
-            {
-              "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
-              "id": "approval-for-external-actions",
-              "severity": "warn"
-            }
-          ],
-          "handoffs": [
-            "human-reviewer"
-          ],
-          "id": "mystery-club",
-          "instructions": "Operate as Reliable Local Mystery Club Agent. User goal: Build a reliable local agent for Mystery Club.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions.",
-          "learning": {
-            "minConfidence": 0.78,
-            "mode": "supervised",
-            "promoteAfter": 3,
-            "reviewRequiredFor": [
-              "safety",
-              "procedure",
-              "external-action"
-            ],
-            "scopes": [
-              "agent",
-              "workspace"
-            ]
-          },
-          "memory": {
-            "contextBudget": 1200,
-            "enabled": true,
-            "kinds": [
-              "semantic",
-              "procedural",
-              "episodic"
-            ],
-            "scopes": [
-              "agent",
-              "workspace"
-            ],
-            "tags": [
-              "enterprise",
-              "governed"
-            ],
-            "topK": 8,
-            "writeAssistantMessages": true,
-            "writeUserMessages": true
-          },
-          "metadata": {
-            "omegaBuilderBrief": {
-              "brief": "Build a reliable local agent for Mystery Club.",
-              "category": "enterprise",
-              "guardrails": [
-                "no-secrets",
-                "approval-for-external-actions"
-              ],
-              "handoffs": [
-                "human-reviewer"
-              ],
-              "recommendedHandoffs": [
-                "human-reviewer"
-              ],
-              "recommendedSkills": [
-                "approval-aware-execution"
-              ],
-              "recommendedTools": [
-                "approval_request",
-                "search_docs",
-                "create_ticket"
-              ],
-              "signals": [
-                "governed"
-              ],
-              "skills": [
-                "approval-aware-execution"
-              ],
-              "source": "brief-compiler",
-              "tools": [
-                "approval_request",
-                "search_docs",
-                "create_ticket"
-              ]
-            },
-            "omegaInit": {
-              "brief": "Build a reliable local agent for Mystery Club.",
-              "generatedAt": "2026-12-19T05:39:25.560Z",
-              "sandboxMode": "local",
-              "source": "omega init"
-            },
-            "omegaSchemaArtifactKind": "agent_spec",
-            "omegaSchemaVersion": "2026-05-25"
-          },
-          "modalities": [
-            "text"
-          ],
-          "model": "echo",
-          "name": "Mystery Club",
-          "sandbox": {
-            "commandAllowlist": [
-              "node",
-              "python3"
-            ],
-            "inheritEnv": false,
-            "mode": "local",
-            "network": "none",
-            "root": ".omega/workspace",
-            "timeoutMs": 60000
-          },
-          "skills": [
-            "approval-aware-execution"
-          ],
+          "id": "issue-investigator",
+          "instructions": "Read GitHub issues and extract the problem, context, and relevant details. You MUST call fetch_github_issue exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
+          "model": "google:gemini-3.5-flash-lite",
+          "name": "Issue Investigator",
           "tools": [
-            "approval_request",
-            "search_docs",
-            "create_ticket"
+            "fetch_github_issue"
           ]
-        }
+        },
+        "input": "Investigate GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. {{input.objective}} Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
       },
-      "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Mystery Club.",
-      "id": "agent",
+      "description": "Extracts problem description, context, and reproduction steps from GitHub issues.",
+      "id": "investigator",
       "kind": "agent",
-      "label": "Mystery Club"
+      "label": "Issue Investigator"
+    },
+    {
+      "config": {
+        "agent": {
+          "id": "duplicate-detective",
+          "instructions": "Identify potentially duplicate issues and link related discussions. You MUST call search_duplicate_issues exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
+          "model": "google:gemini-3.5-flash-lite",
+          "name": "Duplicate Detective",
+          "tools": [
+            "search_duplicate_issues"
+          ]
+        },
+        "input": "Investigate possible duplicates for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Previous investigator findings: {{nodes.investigator.content}}. You must use the original issue identifiers. Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
+      },
+      "description": "Identifies potentially duplicate issues and links related discussions.",
+      "id": "duplicate_detective",
+      "kind": "agent",
+      "label": "Duplicate Detective"
+    },
+    {
+      "config": {
+        "agent": {
+          "id": "triage-agent",
+          "instructions": "Categorize issues by type and priority with explanations. You MUST call categorize_issue exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
+          "model": "google:gemini-3.5-flash-lite",
+          "name": "Triage Agent",
+          "tools": [
+            "categorize_issue"
+          ]
+        },
+        "input": "Triage GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}} using its fetched details. Investigator findings: {{nodes.investigator.content}}. Duplicate analysis: {{nodes.duplicate_detective.content}}. Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
+      },
+      "description": "Categorizes issues by type and priority with explanations.",
+      "id": "triage",
+      "kind": "agent",
+      "label": "Triage Agent"
+    },
+    {
+      "config": {
+        "agent": {
+          "id": "quality-reviewer",
+          "instructions": "Review the completed issue investigation by running quality_review. Pass the workflow issue context through unchanged. Do not request approval or perform external actions. You MUST call quality_review exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
+          "model": "google:gemini-3.5-flash-lite",
+          "name": "Quality Reviewer",
+          "tools": [
+            "quality_review"
+          ]
+        },
+        "input": "Review the investigation and generated report for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Investigator: {{nodes.investigator.content}}. Duplicates: {{nodes.duplicate_detective.content}}. Triage: {{nodes.triage.content}}. Report: {{nodes.report.content}}. Do not change or invent identifiers. Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
+      },
+      "description": "Checks findings for accuracy and flags uncertain conclusions.",
+      "id": "quality_reviewer",
+      "kind": "agent",
+      "label": "Quality Reviewer"
+    },
+    {
+      "config": {
+        "agent": {
+          "id": "report-agent",
+          "instructions": "Generate the investigation report from the completed issue, duplicate-search, and triage results. Do not create tickets or perform external actions. You MUST call generate_issue_report exactly once using the repository and issue identifiers from the incoming context. Do not invent identifiers. Return a concise factual handoff containing the tool result. Preserve the runId from the incoming context unchanged and include it in the arguments to your assigned tool.",
+          "model": "google:gemini-3.5-flash-lite",
+          "name": "Report Agent",
+          "tools": [
+            "generate_issue_report"
+          ]
+        },
+        "input": "Create a factual Markdown report for GitHub issue #{{input.issueNumber}} in {{input.owner}}/{{input.repo}}. Investigator findings: {{nodes.investigator.content}}. Duplicate analysis: {{nodes.duplicate_detective.content}}. Triage: {{nodes.triage.content}}. Workflow execution ID: {{input.runId}}. Pass this exact runId to your assigned tool."
+      },
+      "description": "Produces a clear daily summary and persistent checkpoint report for developers.",
+      "id": "report",
+      "kind": "agent",
+      "label": "Report Agent"
     },
     {
       "config": {
         "approvalId": "policy-approval",
-        "reason": "Review the draft before external action or publication.",
+        "reason": "Review the completed investigation report before any optional external action. This workflow itself does not create tickets.",
         "required": true
       },
-      "description": "Human or policy gate before final output reaches production.",
+      "description": "Human approval checkpoint after the investigation report; no external action is performed by this workflow.",
       "id": "approval",
       "kind": "approval",
-      "label": "Policy approval"
+      "label": "Policy Approval"
     },
     {
       "config": {
-        "inputFrom": "nodes.agent"
+        "inputFrom": "nodes.approval"
       },
       "description": "Stable workflow result returned to callers.",
       "id": "final",
       "kind": "output",
-      "label": "Final output"
+      "label": "Final Output"
     }
   ],
   "outputNodeId": "final"

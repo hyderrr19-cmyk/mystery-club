@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "id": "smoke",
+      "input": "hello",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "issue-investigator",
+            "bundleId": "mystery-club",
+            "caseId": "smoke"
+          }
+        }
+      },
+      "sessionId": "framework-mystery-club-issue-investigator-smoke",
+      "tags": [
+        "framework",
+        "conformance"
+      ]
+    }
+  ],
+  "description": "Code-first conformance suite for AgentSpec issue-investigator.",
+  "id": "mystery-club-issue-investigator-agent-eval",
+  "judges": [
+    {
+      "id": "trace-model-turn",
+      "kind": "trace.includes",
+      "params": {
+        "kinds": [
+          "run.started",
+          "model.requested",
+          "model.responded"
+        ]
+      }
+    },
+    {
+      "id": "model-turn-budget",
+      "kind": "trace.max_turns",
+      "params": {
+        "max": 8
+      }
+    },
+    {
+      "id": "tool-success-rate",
+      "kind": "tool.success_rate",
+      "params": {
+        "min": 1
+      }
+    }
+  ],
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "issue-investigator",
+        "artifact": "agent_eval_suite",
+        "bundleId": "mystery-club"
+      }
+    }
+  },
+  "name": "Issue Investigator Agent Conformance",
+  "passThreshold": 1
+}

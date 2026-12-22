@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "report-agent-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "report-agent",
+            "bundleId": "mystery-club",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/report-agent.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/mystery-club-report-agent-agent-eval.json"
+  ],
+  "id": "mystery-club-report-agent-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "report-agent",
+        "bundleId": "mystery-club",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

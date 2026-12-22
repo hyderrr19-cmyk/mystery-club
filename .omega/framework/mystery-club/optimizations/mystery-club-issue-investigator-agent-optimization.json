@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "issue-investigator-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "issue-investigator",
+            "bundleId": "mystery-club",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/issue-investigator.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/mystery-club-issue-investigator-agent-eval.json"
+  ],
+  "id": "mystery-club-issue-investigator-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "issue-investigator",
+        "bundleId": "mystery-club",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

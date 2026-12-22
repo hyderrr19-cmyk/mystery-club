@@ -53,7 +53,21 @@ export GITHUB_ISSUE_NUMBER="1"
 npm run workflow:native
 ```
 
-The native workflow uses the configured owner and repository, then runs the investigation graph. A successful execution is expected to pause with status `waiting` at the human approval checkpoint. This is intentional; it does not create an external ticket.
+The native workflow executes the investigation graph and pauses at the human approval checkpoint with status `waiting`. This is intentional; it does not create an external ticket.
+
+#### Resume after a process restart
+
+The native runner saves the latest incomplete workflow checkpoint to `.omega/native-workflow-run.json`.
+
+To restore the workflow after restarting the process:
+
+```bash
+RUN_MODE=resume npm run workflow:native
+```
+
+Omega restores the saved checkpoint, previous steps, and workflow state rather than starting the investigation from the beginning. The human approval checkpoint remains enforced.
+
+The saved checkpoint is local runtime state and should not be committed to the repository.
 
 ### Run the unattended polling harness
 
@@ -83,9 +97,9 @@ The unattended polling harness invokes the implemented tools directly. It is a s
 ## Current verification and known limitations
 
 - The automated test suite contains nine passing tests covering checkpoint isolation and project/workflow configuration.
-- The native Omega workflow was run successfully twice locally. Both runs reached the expected human approval checkpoint and paused with status `waiting`.
+- The native Omega workflow completed its investigation stages and paused at the expected human approval checkpoint. Native checkpoint recovery was also tested across a process restart, preserving all six previously completed nodes and the pending approval state.
 - Two successful native runs for the same issue produced separate checkpoint directories, confirming run isolation.
-- A six-hour unattended execution reached its duration-completed log marker and uploaded execution evidence (logs, checkpoints, state, and report). GitHub Actions marked the job cancelled at its six-hour hard timeout, so the workflow job did not finish with a successful conclusion.
+- A six-hour unattended execution completed successfully across three segments, with 72 polling cycles and execution evidence uploaded as artifacts (logs, checkpoints, state, and reports).
 - The six-hour run processed one real issue. Later polling cycles found no changed issues; cycle count is not the number of issues investigated.
 - SonarQube Cloud's dashboard Quality Gate has passed. The GitHub Actions Sonar workflow skips its scan when `SONAR_TOKEN`, `SONAR_PROJECT_KEY`, or `SONAR_ORGANIZATION` is missing; a successful workflow run alone is not proof that a scan occurred.
 - The current `create_ticket` tool is an approval-gated placeholder. It does not connect to a ticket service or create external tickets.

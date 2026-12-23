@@ -102,11 +102,11 @@ The unattended polling harness invokes the implemented tools directly. It is a s
 
 ## Current verification and known limitations
 
-- The automated test suite contains nine passing tests covering checkpoint isolation and project/workflow configuration.
+-The automated test suite contains 11 passing tests covering checkpoint isolation, tool registration, workflow integrity, and approval-gate enforcement.
 - The native Omega workflow completed its investigation stages and paused at the expected human approval checkpoint. Native checkpoint recovery was also tested across a process restart, preserving all six previously completed nodes and the pending approval state.
 - Two successful native runs for the same issue produced separate checkpoint directories, confirming run isolation.
 - A six-hour unattended execution completed successfully across three segments, with 72 polling cycles and execution evidence uploaded as artifacts (logs, checkpoints, state, and reports).
-- The six-hour run processed one real issue. Later polling cycles found no changed issues; cycle count is not the number of issues investigated.
+- The six-hour run processed one real issue. Later polling cycles found no changed issues; cycle count is not the number of issues investigated.--[Six-hour unattended run log](runs/unattended-6h-2026-12-21.md) | [GitHub Actions execution](https://github.com/hyderrr19-cmyk/mystery-club/actions/runs/50814697435).
 - SonarQube Cloud's dashboard Quality Gate has passed. The GitHub Actions Sonar workflow skips its scan when `SONAR_TOKEN`, `SONAR_PROJECT_KEY`, or `SONAR_ORGANIZATION` is missing; a successful workflow run alone is not proof that a scan occurred.
 - The current `create_ticket` tool is an approval-gated placeholder. It does not connect to a ticket service or create external tickets.
 - The issue classifier and duplicate matcher are heuristic and need broader evaluation against varied real issues.
